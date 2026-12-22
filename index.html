@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Proof Arena</title>
+<body style="font-family:system-ui;background:#16081c;color:#ffe9c4;text-align:center;padding:40px">
+<h1>PROOF ARENA</h1><p>Commit-reveal duels on Parano1d. Pick a move:</p>
+<div id="b"></div><pre id="out"></pre>
+<script>
+const moves=["strike","guard","surge"],beats={strike:"surge",surge:"guard",guard:"strike"};
+async function sha(s){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+moves.forEach(m=>{const btn=document.createElement("button");btn.textContent=m;btn.style="margin:6px;padding:12px 20px;font-size:18px";
+btn.onclick=async()=>{const bot=moves[Math.floor(Math.random()*3)],salt=Math.random().toString(36).slice(2);
+const c=await sha(bot+":"+salt);const win=m===bot?"draw":beats[m]===bot?"you win":"bot wins";
+document.getElementById("out").textContent=`bot commitment ${c}\nyou ${m} vs bot ${bot} -> ${win}\nsalt ${salt}`};
+document.getElementById("b").appendChild(btn)});
+</script></body>
