@@ -36,13 +36,15 @@ by a red proof keystone, the hash that holds the arena honest —
 - **Standings + streaks** — local season table, win rate, current/best
   streaks for you and the House, and a by-difficulty record (localStorage in
   the browser, `Season` / `streaks()` in Python): 3 points per match win.
-- **Kart Arena** — Aurora Snow Kart (4v4 snow-arena kart racing, live on RUN:
-  https://run.world/boldwolf899/aurora-snow-kart) modified for Parano1d with a
-  verifiable layer: both racers hash-lock a loadout item (Turbo / Shield /
-  Snowball) **before** the race, reveal after, and the reported finish
-  positions are bound into a race proof. Copy the proof JSON into the Verify
-  tab or check it in Python (`verify_kart_proof`) — change a loadout or a
-  position and verification fails.
+- **Proof Arena Kart** ([kart/](kart/), playable in the browser) — the full
+  4v4 snow-kart game (3 laps, drift boost, items, online 4v4 rooms), ported
+  and modified for Parano1d: an **NFT kart collection** (6 racers, rarity
+  tiers, token IDs, real in-race speed/grip/item-power stats — pick a card,
+  race that kart), House loadout hash-locked **before** you pick yours, both
+  loadouts granted as real starting items, and the finish result sealed into
+  a race proof at the results screen (copyable JSON). Win the team race to
+  earn an NFT reward card bound to the proof hash. In-game NFT cards today;
+  on-chain mint on Parano1d is roadmap.
 - **Mobile-first layout** — thumb-reach bottom navigation, 44px+ touch
   targets, the whole duel on one 390px screen, animations that respect
   `prefers-reduced-motion`.
@@ -83,11 +85,10 @@ logic for the Jan 1–14 hackathon window.
 
 **Pre-existing game disclosure:** Aurora Snow Kart was built and published on
 RUN in December 2026 (Winter Jam), before this hackathon. The January 2027
-Parano1d modification is the Kart Arena verifiable layer in this repo —
-commit-reveal loadout duels and race-result proofs. The race proof attests
-both loadouts were locked before the reveal and the reported positions were
-not altered after sealing; it does not by itself attest what happened inside
-the external RUN race.
+Parano1d modification is Proof Arena Kart in this repo: the game ported and
+rebranded, NFT kart collection, commit-reveal loadouts, and race proofs sealed
+at the finish. The proof attests the House loadout was locked before the
+player picked and the sealed result was not altered after the finish.
 
 **Not live yet** (roadmap, not features): NFT rewards for champions (incl.
 kart items), Parano1d on-chain settlement of match/race proofs, attested
@@ -96,4 +97,4 @@ opponent and local standings are browser-local today.
 
 ## Demo
 
-Silent 62s walkthrough incl. Kart Arena: [docs/demo.mp4](docs/demo.mp4)
+Silent walkthrough incl. Proof Arena Kart gameplay: [docs/demo.mp4](docs/demo.mp4)

@@ -9,12 +9,11 @@
 5. Finish the best-of-3: copy the proof JSON, share the result text, then
    show History (match + round proofs) and Standings/streaks updating.
    Switch to Sharp/Ruthless and note the House still commits first.
-6. Kart tab: Aurora Snow Kart on RUN (pre-existing Dec 2026 game), modified
-   for Parano1d — House loadout hash already locked, pick Turbo/Shield/
-   Snowball, enter RUN finish positions, reveal + seal race proof. Copy the
-   proof into Verify → VALID; change a position → INVALID. Play link opens
-   the live RUN game.
+6. Kart tab → Play Proof Arena Kart: NFT kart collection (rarity + real
+   stats), House loadout hash already locked, pick your loadout item + kart,
+   race the full 4v4 game, finish → loadout reveal + sealed race proof, win
+   → NFT reward card. (Pre-existing Dec 2026 RUN game, modified Jan 2027.)
 7. Terminal: `python3 proof_arena.py` (same loop, scripted match),
    `python3 proof_arena.py kart-demo`, and `python3 -m pytest -q`
    (18 tests, incl. cheating-reveal and tampered race-proof rejection).
-8. Close honestly: NFT rewards + Parano1d settlement are roadmap, not live.
+8. Close honestly: in-game NFT cards live; on-chain mint + Parano1d settlement are roadmap.

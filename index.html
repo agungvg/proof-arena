@@ -279,7 +279,7 @@ footer a:hover{text-decoration:underline}
     <span><b>Live</b> commit-reveal duels</span>
     <span><b>Live</b> proof verifier</span>
     <span><b>Live</b> match history</span>
-    <span><b>Live</b> Kart Arena loadout duels</span>
+    <span><b>Live</b> Proof Arena Kart — playable NFT kart racing</span>
     <span class="soon"><b>Roadmap</b> NFT rewards · on-chain settlement</span>
     <span><b>Live chain</b> <span id="live-chain">loading via Noidium API…</span></span>
   </div>
@@ -348,19 +348,20 @@ footer a:hover{text-decoration:underline}
 
 <section id="tab-kart">
   <div class="card kart-hero">
-    <div class="snow">❄ Aurora Snow Kart ❄</div>
-    <h2>Kart Arena</h2>
+    <div class="snow">🏁 Playable in your browser 🏁</div>
+    <h2>Proof Arena Kart</h2>
     <p>The snow-kart racer, modified for Parano1d: hash-lock your loadout
     <em>before</em> the race, reveal after, and bind the result into a proof
     anyone can recompute. No swapping items once you see the rival's pick.</p>
-    <img class="kart-cover" src="assets/aurora-cover.png" width="760" height="760"
-      alt="Aurora Snow Kart cover — fox, penguin and polar bear racers under the aurora">
-    <a class="run-cta" href="https://run.world/boldwolf899/aurora-snow-kart"
-       target="_blank" rel="noopener">▶ Play Aurora Snow Kart on RUN</a>
-    <p class="note" style="margin-top:10px">4v4 team racing, 3 laps, 6 racers
-    (fox · penguin · bear · hare · shadow wolf · gold dragon), drift boost and
-    real in-game items — snowball, ice shield, turbo. Race there, then seal
-    the result here.</p>
+    <img class="kart-cover" src="assets/kart-cover.png" width="1024" height="1024"
+      alt="Proof Arena Kart cover — fox, penguin and polar bear racers under the aurora">
+    <a class="run-cta" href="kart/">▶ Play Proof Arena Kart now</a>
+    <p class="note" style="margin-top:10px">The full game, playable here: 4v4 team
+    racing, 3 laps, drift boost, items — and an <strong>NFT kart collection</strong>
+    (6 racers, rarity + real speed/grip/item stats). The House loadout is
+    hash-locked before you pick yours; finish the race and the result seals into
+    a verifiable proof. Win the team race to earn an NFT reward card.
+    In-game NFT cards today — on-chain mint on Parano1d is roadmap.</p>
   </div>
 
   <div class="card">
@@ -393,12 +394,13 @@ footer a:hover{text-decoration:underline}
     <h2>Honest disclosure</h2>
     <p><strong>Pre-existing game:</strong> Aurora Snow Kart was built and published
     on RUN in December 2026 (Winter Jam), before this hackathon.
-    <strong>January 2027 modification for Parano1d:</strong> this Kart Arena layer —
-    commit-reveal loadout duels and race-result proofs, verified in this page and
-    in the Python core (<code>play_kart_duel</code> / <code>verify_kart_proof</code>).</p>
-    <p class="note">What the proof attests: both loadouts were locked before the
-    reveal, and the reported positions were not altered after sealing. It does not
-    by itself attest what happened inside the external RUN race.
+    <strong>January 2027 modification for Parano1d:</strong> the game itself, ported
+    and rebranded as Proof Arena Kart, with an NFT kart collection, commit-reveal
+    loadouts granted as real starting items, and race results sealed into proofs
+    at the finish line (also in the Python core:
+    <code>play_kart_duel</code> / <code>verify_kart_proof</code>).</p>
+    <p class="note">What the proof attests: the House loadout was locked before
+    you picked, and the sealed result was not altered after the finish.
     <strong>Roadmap, not live:</strong> NFT kart/reward items, Parano1d on-chain
     settlement of race proofs, and attested on-chain race results.</p>
   </div>
