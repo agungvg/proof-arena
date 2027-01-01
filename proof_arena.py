@@ -20,12 +20,16 @@ COUNTER = {"strike": "guard", "guard": "surge", "surge": "strike"}
 DIFFICULTIES = {"casual": 0.0, "sharp": 0.6, "ruthless": 0.85}
 
 
-def commit(move: str, salt: str) -> str:
-    if move not in MOVES:
-        raise ValueError(f"unknown move: {move!r} (choose from {MOVES})")
+def commit_token(token: str, salt: str, allowed: tuple) -> str:
+    if token not in allowed:
+        raise ValueError(f"unknown token: {token!r} (choose from {allowed})")
     if not salt:
         raise ValueError("salt must not be empty")
-    return hashlib.sha256(f"{move}:{salt}".encode()).hexdigest()
+    return hashlib.sha256(f"{token}:{salt}".encode()).hexdigest()
+
+
+def commit(move: str, salt: str) -> str:
+    return commit_token(move, salt, MOVES)
 
 
 def verify(move: str, salt: str, commitment: str) -> bool:
@@ -233,6 +237,79 @@ def audit_match(rounds: list[dict]) -> dict:
     return {"valid": not bad, "rounds": len(rounds), "bad_rounds": bad,
             "wins": wins, "champion": champion}
 
+# --- Kart Arena: Aurora Snow Kart, modified for Parano1d (Jan 2027) ---
+# The kart game itself (Aurora Snow Kart on RUN) pre-exists from Dec 2026;
+# the Parano1d modification is this verifiable layer: each racer hash-locks a
+# loadout item before the race, reveals after, and the race result is bound
+# into one proof hash anyone can recompute. The proof attests the loadouts
+# were locked pre-race and the reported result was not altered afterwards;
+# it does not by itself attest what happened inside the external RUN race
+# (on-chain result attestation is roadmap).
+KART_ITEMS = ("turbo", "shield", "snowball")
+KART_BEATS = {"turbo": "shield", "shield": "snowball", "snowball": "turbo"}
+
+
+def kart_commit(item: str, salt: str) -> str:
+    return commit_token(item, salt, KART_ITEMS)
+
+
+def resolve_kart(a: str, b: str) -> str:
+    if a not in KART_ITEMS or b not in KART_ITEMS:
+        raise ValueError(f"unknown kart item in {a!r} vs {b!r}")
+    if a == b:
+        return "draw"
+    return "a" if KART_BEATS[a] == b else "b"
+
+
+def kart_proof_hash(record: dict) -> str:
+    body = {k: record[k] for k in
+            ("kind", "a", "b", "loadouts", "commits", "winner", "race")}
+    return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+
+
+def play_kart_duel(loadout_a: str, loadout_b: str, race: dict,
+                   salt_a: str | None = None, salt_b: str | None = None) -> dict:
+    """Commit both loadouts, reveal, bind the reported race result to a proof.
+
+    `race` is the reported result, e.g. {"track": "aurora", "positions":
+    {"you": 1, "house": 2}} — whatever fields it carries are hashed in.
+    """
+    salt_a = salt_a or secrets.token_hex(8)
+    salt_b = salt_b or secrets.token_hex(8)
+    record = {
+        "kind": "kart", "a": "you", "b": "house",
+        "loadouts": {"you": loadout_a, "house": loadout_b},
+        "commits": {"you": kart_commit(loadout_a, salt_a),
+                    "house": kart_commit(loadout_b, salt_b)},
+        "winner": resolve_kart(loadout_a, loadout_b),
+        "race": race,
+        "salts": {"you": salt_a, "house": salt_b},
+    }
+    record["proof"] = kart_proof_hash(record)
+    return record
+
+
+def verify_kart_proof(record: dict) -> bool:
+    """Recompute loadout winner, commitments (if salts present), and proof."""
+    try:
+        if record.get("kind") != "kart":
+            return False
+        a, b = record["a"], record["b"]
+        loadouts, commits = record["loadouts"], record["commits"]
+        if set(loadouts) != {a, b} or set(commits) != {a, b}:
+            return False
+        if resolve_kart(loadouts[a], loadouts[b]) != record["winner"]:
+            return False
+        salts = record.get("salts") or {}
+        for player in (a, b):
+            if player in salts and not secrets.compare_digest(
+                    kart_commit(loadouts[player], salts[player]), commits[player]):
+                return False
+        return secrets.compare_digest(kart_proof_hash(record), record["proof"])
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def demo() -> dict:
     match = Match("alice", "bob", best_of=3)
     match.play_round("strike", "surge")
@@ -247,6 +324,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="proof_arena", description=__doc__)
     sub = parser.add_subparsers(dest="cmd")
     sub.add_parser("demo", help="play a scripted best-of-3 and print proofs")
+    sub.add_parser("kart-demo", help="scripted Kart Arena loadout duel + race proof")
     p_verify = sub.add_parser("verify", help="verify a match record JSON from stdin")
     p_verify.add_argument("--commitment", action="store_true",
                           help="verify one move:salt against a commitment instead")
@@ -265,9 +343,16 @@ def main(argv: list[str] | None = None) -> int:
         except json.JSONDecodeError as exc:
             print(f"INVALID (bad JSON: {exc})")
             return 1
-        ok = verify_proof(record)
+        ok = (verify_kart_proof(record) if isinstance(record, dict)
+              and record.get("kind") == "kart" else verify_proof(record))
         print("VALID" if ok else "INVALID")
         return 0 if ok else 1
+    if args.cmd == "kart-demo":
+        record = play_kart_duel(
+            "turbo", "shield",
+            {"track": "aurora-snow-kart", "positions": {"you": 1, "house": 2}})
+        print(json.dumps(record, indent=2))
+        return 0
     print(json.dumps(demo(), indent=2))
     return 0
 

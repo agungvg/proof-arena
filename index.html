@@ -206,6 +206,27 @@ footer .fname{font-family:var(--serif);font-size:17px;letter-spacing:.14em;color
 footer .fname span{color:var(--amber)}
 footer a{color:var(--amber);text-decoration:none}
 footer a:hover{text-decoration:underline}
+.kart-hero{text-align:center;padding:6px 0 2px}
+.kart-hero .snow{font-size:13px;letter-spacing:.28em;color:var(--amber);text-transform:uppercase}
+.kart-hero h2{font-size:34px;margin:6px 0 6px}
+.kart-hero p{color:var(--muted);max-width:560px;margin:0 auto}
+.kart-cover{width:min(420px,100%);height:auto;border-radius:16px;margin:14px auto 4px;
+  display:block;border:1px solid var(--line);box-shadow:var(--shadow)}
+.run-cta{display:block;text-decoration:none;text-align:center;margin-top:16px;
+  background:linear-gradient(180deg,var(--amber2),var(--amber));color:#1a1206;
+  border-radius:14px;min-height:56px;padding:16px;font-size:17px;font-weight:800;
+  box-shadow:0 12px 28px rgba(232,163,61,.3);transition:filter .15s,transform .1s}
+.run-cta:hover{filter:brightness(1.07)} .run-cta:active{transform:scale(.99)}
+.racebar{margin:12px 0}
+.racebar .lane{display:flex;align-items:center;gap:10px;margin:8px 0}
+.racebar .who3{width:64px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.racebar .track{flex:1;height:16px;background:#120e09;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden}
+.racebar .fill{height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--amber),var(--amber2));
+  transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
+.racebar .fill.house{background:linear-gradient(90deg,var(--red),#e06a4d)}
+.posrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:640px){
   .wrap{padding:10px 12px 108px}
   header{padding:14px 0 12px}
@@ -216,8 +237,8 @@ footer a:hover{text-decoration:underline}
     width:auto;border:0;border-radius:0;box-shadow:0 -8px 28px rgba(0,0,0,.45);
     background:rgba(26,20,13,.94);border-top:1px solid var(--line);
     padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  nav button{flex:1;flex-direction:column;gap:2px;min-height:56px;padding:7px 2px;
-    border:0;border-radius:12px;font-size:12px}
+  nav button{flex:1;flex-direction:column;gap:2px;min-height:56px;padding:7px 1px;
+    border:0;border-radius:12px;font-size:11px;min-width:0}
   nav button .ic{font-size:19px}
   header{padding:10px 0 12px}
   .logo{width:58px;height:58px;margin-bottom:8px}
@@ -258,12 +279,14 @@ footer a:hover{text-decoration:underline}
     <span><b>Live</b> commit-reveal duels</span>
     <span><b>Live</b> proof verifier</span>
     <span><b>Live</b> match history</span>
+    <span><b>Live</b> Kart Arena loadout duels</span>
     <span class="soon"><b>Roadmap</b> NFT rewards · on-chain settlement</span>
   </div>
 </header>
 
 <nav role="tablist" aria-label="Proof Arena sections">
   <button role="tab" aria-selected="true" data-tab="play"><span class="ic">⚔</span>Play</button>
+  <button role="tab" aria-selected="false" data-tab="kart"><span class="ic">🏎</span>Kart</button>
   <button role="tab" aria-selected="false" data-tab="verify"><span class="ic">✓</span>Verify</button>
   <button role="tab" aria-selected="false" data-tab="history"><span class="ic">☰</span>History</button>
   <button role="tab" aria-selected="false" data-tab="standings"><span class="ic">★</span>Standings</button>
@@ -320,6 +343,64 @@ footer a:hover{text-decoration:underline}
   <p class="note">Strike beats Surge · Surge beats Guard · Guard beats Strike.
   Draws replay. The hash above is published before you move — the House cannot
   change its pick after seeing yours, and the reveal proves it.</p>
+</section>
+
+<section id="tab-kart">
+  <div class="card kart-hero">
+    <div class="snow">❄ Aurora Snow Kart ❄</div>
+    <h2>Kart Arena</h2>
+    <p>The snow-kart racer, modified for Parano1d: hash-lock your loadout
+    <em>before</em> the race, reveal after, and bind the result into a proof
+    anyone can recompute. No swapping items once you see the rival's pick.</p>
+    <img class="kart-cover" src="assets/aurora-cover.png" width="760" height="760"
+      alt="Aurora Snow Kart cover — fox, penguin and polar bear racers under the aurora">
+    <a class="run-cta" href="https://run.world/boldwolf899/aurora-snow-kart"
+       target="_blank" rel="noopener">▶ Play Aurora Snow Kart on RUN</a>
+    <p class="note" style="margin-top:10px">4v4 team racing, 3 laps, 6 racers
+    (fox · penguin · bear · hare · shadow wolf · gold dragon), drift boost and
+    real in-game items — snowball, ice shield, turbo. Race there, then seal
+    the result here.</p>
+  </div>
+
+  <div class="card">
+    <h2>Verifiable loadout duel</h2>
+    <p class="note" style="margin-top:0">The House loadout is already hash-locked below —
+    before you pick. Turbo rams through Shield, Shield blocks Snowball,
+    Snowball spins out Turbo.</p>
+    <div class="commit" id="kart-commit-box">The House is locking its loadout…</div>
+    <div class="moves" id="kart-moves"></div>
+    <div class="posrow">
+      <div><label for="kart-pos-you">Your RUN finish position</label>
+        <input id="kart-pos-you" type="number" min="1" max="8" value="1" inputmode="numeric"></div>
+      <div><label for="kart-pos-house">House finish position</label>
+        <input id="kart-pos-house" type="number" min="1" max="8" value="2" inputmode="numeric"></div>
+    </div>
+    <button class="cta" id="kart-reveal" disabled style="margin-top:14px">Reveal loadouts &amp; seal race proof</button>
+    <div class="racebar" id="kart-racebar" hidden>
+      <div class="lane"><span class="who3">You</span><div class="track"><div class="fill" id="kart-fill-you"></div></div></div>
+      <div class="lane"><span class="who3">House</span><div class="track"><div class="fill house" id="kart-fill-house"></div></div></div>
+    </div>
+    <div class="result" id="kart-result" aria-live="polite"></div>
+    <div class="log" id="kart-log"></div>
+    <div class="actions" id="kart-actions">
+      <button class="chip" id="kart-copy">Copy race proof JSON</button>
+      <button class="chip" id="kart-again">New loadout duel</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Honest disclosure</h2>
+    <p><strong>Pre-existing game:</strong> Aurora Snow Kart was built and published
+    on RUN in December 2026 (Winter Jam), before this hackathon.
+    <strong>January 2027 modification for Parano1d:</strong> this Kart Arena layer —
+    commit-reveal loadout duels and race-result proofs, verified in this page and
+    in the Python core (<code>play_kart_duel</code> / <code>verify_kart_proof</code>).</p>
+    <p class="note">What the proof attests: both loadouts were locked before the
+    reveal, and the reported positions were not altered after sealing. It does not
+    by itself attest what happened inside the external RUN race.
+    <strong>Roadmap, not live:</strong> NFT kart/reward items, Parano1d on-chain
+    settlement of race proofs, and attested on-chain race results.</p>
+  </div>
 </section>
 
 <section id="tab-verify">
@@ -407,9 +488,19 @@ footer a:hover{text-decoration:underline}
     commitment and proof. <code>python3 -m pytest -q</code> runs the test suite,
     including the cheating-reveal and tampered-proof cases. A proof JSON copied
     from this page verifies against the Python core unchanged.</p>
+    <h2>Kart Arena</h2>
+    <p>Aurora Snow Kart (published on RUN in December 2026, pre-existing) was
+    modified for Parano1d in January 2027 with a verifiable layer: in the Kart
+    tab both racers hash-lock a loadout item (Turbo / Shield / Snowball) before
+    the race, reveal after, and the reported finish positions are bound into a
+    race proof. Copy it into the Verify tab — change a position or a loadout
+    and it stops verifying. The proof attests the loadouts were locked and the
+    result was not altered after sealing; attesting the RUN race itself
+    on-chain is roadmap.</p>
     <h2>Honest roadmap</h2>
-    <p>Live today: commit-reveal duels at three difficulties, proof verification,
-    match history, and local standings — all in this page and the Python core.
+    <p>Live today: commit-reveal duels at three difficulties, Kart Arena loadout
+    duels with race proofs, proof verification, match history, and local
+    standings — all in this page and the Python core.
     <strong>Not live yet:</strong> NFT rewards, Parano1d settlement, and on-chain
     season standings. Those are the Jan 1–14 build targets, not features you can
     use today. The first prototype was built in December 2026; this version is
@@ -423,7 +514,7 @@ footer a:hover{text-decoration:underline}
   <div>Two sealed moves, one proof — duels nobody can rig.</div>
   <div><a href="https://github.com/agungvg/proof-arena">Source on GitHub</a> ·
   built for Parano1d BEYONDQUANTUM (Gaming &amp; NFTs)</div>
-  <div>Live: commit-reveal duels · proof verifier · match history ·
+  <div>Live: commit-reveal duels · Kart Arena race proofs · proof verifier ·
   Roadmap: NFT rewards · on-chain settlement</div>
 </footer>
 </div>
@@ -726,7 +817,7 @@ async function startRound() {
   $("reveal").disabled = true;
   $("reveal").hidden = false;
   $("next").hidden = true;
-  document.querySelectorAll(".moves button").forEach(b => {
+  document.querySelectorAll("#moves button").forEach(b => {
     b.disabled = false; b.classList.remove("picked");
   });
 }
@@ -741,7 +832,7 @@ MOVES.forEach(move => {
     yourMove = move;
     yourSalt = salt();
     yourCommit = await sha(move + ":" + yourSalt);
-    document.querySelectorAll(".moves button").forEach(b => {
+    document.querySelectorAll("#moves button").forEach(b => {
       b.disabled = true;
       b.classList.toggle("picked", b === btn);
     });
@@ -861,6 +952,26 @@ $("v-json-check").onclick = async () => {
   const lines = [];
   let ok = true;
   try {
+    if (rec.kind === "kart") {
+      const expW = rec.loadouts[rec.a] === rec.loadouts[rec.b] ? "draw"
+        : KART_BEATS[rec.loadouts[rec.a]] === rec.loadouts[rec.b] ? "a" : "b";
+      lines.push(`loadout winner recomputed: ${expW} (record says ${rec.winner}) — ${expW === rec.winner ? "match" : "MISMATCH"}`);
+      ok = ok && expW === rec.winner;
+      const kp = await kartProofOf(rec);
+      lines.push(`race proof recomputed: ${kp}\nproof matches record: ${kp === rec.proof}`);
+      ok = ok && kp === rec.proof;
+      if (rec.salts) for (const p of [rec.a, rec.b]) {
+        const c = await sha(rec.loadouts[p] + ":" + rec.salts[p]);
+        lines.push(`loadout commitment ${p}: ${c === rec.commits[p] ? "reveal matches" : "MISMATCH"}`);
+        ok = ok && c === rec.commits[p];
+      }
+      verdict.textContent = ok
+        ? "VALID — loadouts, winner, and race proof all recompute."
+        : "INVALID — this race proof does not recompute. Something was changed.";
+      verdict.className = "verdict " + (ok ? "ok" : "bad");
+      log.textContent = lines.join("\n");
+      return;
+    }
     const expectedWinner = resolveMove(rec.moves[rec.a], rec.moves[rec.b]);
     const winnerOk = expectedWinner === rec.winner;
     lines.push(`winner recomputed: ${expectedWinner} (record says ${rec.winner}) — ${winnerOk ? "match" : "MISMATCH"}`);
@@ -890,16 +1001,116 @@ $("v-json-check").onclick = async () => {
   log.textContent = lines.join("\n");
 };
 
+/* ---------- kart arena ---------- */
+const KART_ITEMS = ["turbo", "shield", "snowball"];
+const KART_BEATS = {turbo: "shield", shield: "snowball", snowball: "turbo"};
+const KART_GLYPH = {turbo: "🚀", shield: "🛡", snowball: "☃"};
+let kartHouse = null, kartHouseSalt = null, kartHouseCommit = null,
+    kartYou = null, kartYouSalt = null, kartYouCommit = null, kartRecord = null;
+
+async function kartProofOf(record) {
+  const body = {kind: record.kind, a: record.a, b: record.b,
+    loadouts: record.loadouts, commits: record.commits,
+    winner: record.winner, race: record.race};
+  return sha(canonical(body));
+}
+async function startKart() {
+  kartYou = null; kartRecord = null;
+  kartHouse = KART_ITEMS[Math.floor(Math.random() * 3)];
+  kartHouseSalt = salt();
+  kartHouseCommit = await sha(kartHouse + ":" + kartHouseSalt);
+  $("kart-commit-box").innerHTML =
+    `<div class="row"><span class="lbl">House loadout commitment — locked before your pick</span>` +
+    `<b>${kartHouseCommit}</b></div>`;
+  $("kart-result").textContent = "";
+  $("kart-log").textContent = "";
+  $("kart-racebar").hidden = true;
+  $("kart-actions").classList.remove("show");
+  $("kart-reveal").disabled = true;
+  $("kart-reveal").hidden = false;
+  document.querySelectorAll("#kart-moves button").forEach(b => {
+    b.disabled = false; b.classList.remove("picked");
+  });
+}
+KART_ITEMS.forEach(item => {
+  const btn = document.createElement("button");
+  btn.innerHTML = `<span class="glyph">${KART_GLYPH[item]}</span>${item}` +
+    `<small>beats ${KART_BEATS[item]}</small>`;
+  btn.setAttribute("aria-label", `Lock loadout ${item}, beats ${KART_BEATS[item]}`);
+  btn.onclick = async () => {
+    kartYou = item;
+    kartYouSalt = salt();
+    kartYouCommit = await sha(item + ":" + kartYouSalt);
+    document.querySelectorAll("#kart-moves button").forEach(b => {
+      b.disabled = true;
+      b.classList.toggle("picked", b === btn);
+    });
+    $("kart-commit-box").innerHTML =
+      `<div class="row"><span class="lbl">House loadout commitment</span><b>${kartHouseCommit}</b></div>` +
+      `<div class="row"><span class="lbl">Your loadout commitment</span><b>${kartYouCommit}</b></div>`;
+    $("kart-reveal").disabled = false;
+  };
+  $("kart-moves").appendChild(btn);
+});
+$("kart-reveal").onclick = async () => {
+  $("kart-reveal").disabled = true;
+  const posYou = Math.min(8, Math.max(1, parseInt($("kart-pos-you").value, 10) || 1));
+  const posHouse = Math.min(8, Math.max(1, parseInt($("kart-pos-house").value, 10) || 2));
+  const winner = kartYou === kartHouse ? "draw"
+    : KART_BEATS[kartYou] === kartHouse ? "a" : "b";
+  kartRecord = {kind: "kart", a: "you", b: "house",
+    loadouts: {you: kartYou, house: kartHouse},
+    commits: {you: kartYouCommit, house: kartHouseCommit},
+    winner,
+    race: {track: "aurora-snow-kart", positions: {you: posYou, house: posHouse}},
+    salts: {you: kartYouSalt, house: kartHouseSalt}};
+  kartRecord.proof = await kartProofOf(kartRecord);
+  const checkHouse = await sha(kartHouse + ":" + kartHouseSalt);
+  const checkYou = await sha(kartYou + ":" + kartYouSalt);
+
+  $("kart-racebar").hidden = false;
+  $("kart-fill-you").style.width = "0";
+  $("kart-fill-house").style.width = "0";
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $("kart-fill-you").style.width = (100 - (posYou - 1) * 11) + "%";
+    $("kart-fill-house").style.width = (100 - (posHouse - 1) * 11) + "%";
+  }));
+  $("kart-result").innerHTML = winner === "draw"
+    ? `Both locked <strong>${kartYou}</strong> — loadout draw. Race sealed P${posYou} vs P${posHouse}.`
+    : winner === "a"
+      ? `<span class="win">Your ${kartYou} beats ${kartHouse}.</span> Race sealed P${posYou} vs P${posHouse}.`
+      : `<span class="lose">House ${kartHouse} beats your ${kartYou}.</span> Race sealed P${posYou} vs P${posHouse}.`;
+  $("kart-log").textContent =
+    `reveal  you: ${kartYou}  salt ${kartYouSalt}\n` +
+    `        hash matches commitment: ${checkYou === kartYouCommit}\n` +
+    `reveal  house: ${kartHouse}  salt ${kartHouseSalt}\n` +
+    `        hash matches commitment: ${checkHouse === kartHouseCommit}\n` +
+    `race proof: ${kartRecord.proof}\n` +
+    `Verify it in the Verify tab or: python3 proof_arena.py verify`;
+  $("kart-actions").classList.add("show");
+  $("kart-reveal").hidden = true;
+};
+$("kart-copy").onclick = () => {
+  if (kartRecord) copyText(JSON.stringify(kartRecord, null, 2), "Race proof JSON copied.");
+};
+$("kart-again").onclick = startKart;
+startKart();
+
 /* ---------- boot ---------- */
 paintDifficulty();
 paintScore(null);
+const startTab = location.hash.replace("#", "");
+if (startTab && $("tab-" + startTab)) {
+  const btn = document.querySelector(`nav button[data-tab="${startTab}"]`);
+  if (btn) btn.click();
+}
 renderStats();
 renderRecent();
 startRound();
 document.addEventListener("keydown",e=>{
   if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   const idx=["1","2","3"].indexOf(e.key);
-  if(idx>=0){const b=document.querySelectorAll(".moves button")[idx]; if(b&&!b.disabled)b.click();}
+  if(idx>=0){const b=document.querySelectorAll("#moves button")[idx]; if(b&&!b.disabled)b.click();}
   if(e.key==="Enter"){const r=$("reveal"); if(r&&!r.hidden&&!r.disabled)r.click();
     else{const n=$("next"); if(n&&!n.hidden)n.click();}}
 });

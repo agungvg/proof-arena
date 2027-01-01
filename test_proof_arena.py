@@ -165,3 +165,53 @@ def test_audit_match_valid_and_tampered():
     assert a["valid"] and a["rounds"] == len(rounds)
     bad = [dict(r) for r in rounds]; bad[0] = dict(bad[0], winner="a" if bad[0].get("winner")!="a" else "b")
     assert not audit_match(bad)["valid"]
+
+def test_kart_loadout_cycle_and_commit():
+    from proof_arena import kart_commit, resolve_kart
+    assert resolve_kart("turbo", "shield") == "a"
+    assert resolve_kart("shield", "snowball") == "a"
+    assert resolve_kart("snowball", "turbo") == "a"
+    assert resolve_kart("turbo", "turbo") == "draw"
+    assert len(kart_commit("turbo", "s")) == 64
+    with pytest.raises(ValueError):
+        kart_commit("strike", "s")  # duel move is not a kart loadout
+    with pytest.raises(ValueError):
+        resolve_kart("turbo", "banana")
+
+
+def test_kart_proof_verifies_and_tamper_fails():
+    from proof_arena import play_kart_duel, verify_kart_proof
+    rec = play_kart_duel("snowball", "turbo",
+                         {"track": "aurora-snow-kart",
+                          "positions": {"you": 1, "house": 3}},
+                         salt_a="aa", salt_b="bb")
+    assert rec["winner"] == "a" and verify_kart_proof(rec)
+    # Altered race result, loadout, winner, or salt all break the proof.
+    import copy
+    for mutate in (
+        lambda r: r["race"]["positions"].update(you=2),
+        lambda r: r["loadouts"].update(you="shield"),
+        lambda r: r.update(winner="b"),
+        lambda r: r["salts"].update(you="zz"),
+        lambda r: r.update(kind="duel"),
+    ):
+        bad = copy.deepcopy(rec); mutate(bad)
+        assert not verify_kart_proof(bad)
+
+
+def test_kart_proof_canonical_form_matches_browser():
+    # Browser canonical() must hash the identical string (sorted keys).
+    import hashlib
+    from proof_arena import kart_proof_hash
+    record = {"kind": "kart", "a": "you", "b": "house",
+              "loadouts": {"you": "turbo", "house": "shield"},
+              "commits": {"you": "aa" * 32, "house": "bb" * 32},
+              "winner": "a",
+              "race": {"positions": {"house": 2, "you": 1},
+                       "track": "aurora-snow-kart"}}
+    canonical = ('{"a": "you", "b": "house", "commits": {"house": "'
+                 + "bb" * 32 + '", "you": "' + "aa" * 32 + '"}, '
+                 '"kind": "kart", "loadouts": {"house": "shield", '
+                 '"you": "turbo"}, "race": {"positions": {"house": 2, '
+                 '"you": 1}, "track": "aurora-snow-kart"}, "winner": "a"}')
+    assert kart_proof_hash(record) == hashlib.sha256(canonical.encode()).hexdigest()
