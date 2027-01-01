@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Proof Arena logo">
+  <title>Proof Arena — two sealed moves, one proof</title>
+  <!-- Arena ring: an octagonal pit, split at the top and bottom seams
+       where the two commitments meet. -->
+  <path d="M168 54 L344 54 L458 168 L458 344 L344 458 L168 458 L54 344 L54 168 Z" fill="none" stroke="#14100c" stroke-width="38" stroke-linejoin="round"/>
+  <path d="M168 54 L344 54 L458 168 L458 344 L344 458 L168 458 L54 344 L54 168 Z"
+        fill="#1a140d" stroke="#f2e7d3" stroke-width="24" stroke-linejoin="round"/>
+  <!-- Left sealed move (amber chevron, pointing in) -->
+  <path d="M132 138 L240 256 L132 374 L132 302 L178 256 L132 210 Z" fill="#e8a33d"/>
+  <!-- Right sealed move (red chevron, pointing in) -->
+  <path d="M380 138 L272 256 L380 374 L380 302 L334 256 L380 210 Z" fill="#c8432b"/>
+  <!-- Proof diamond on the seam: the hash both sides are locked to -->
+  <path d="M256 180 L306 256 L256 332 L206 256 Z" fill="#f2e7d3"
+        stroke="#14100c" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M256 222 L278 256 L256 290 L234 256 Z" fill="#14100c"/>
+  <!-- Seal rivets where the commitments meet the ring -->
+  <circle cx="256" cy="54" r="17" fill="#e8a33d" stroke="#14100c" stroke-width="8"/>
+  <circle cx="256" cy="458" r="17" fill="#c8432b" stroke="#14100c" stroke-width="8"/>
+</svg>

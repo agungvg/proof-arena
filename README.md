@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="Proof Arena — two sealed moves around a proof diamond" width="560">
+</p>
+
 # Proof Arena — duels nobody can rig
 
 Commit-reveal duels for the Parano1d BEYONDQUANTUM hackathon (Gaming & NFTs track).
@@ -6,6 +10,10 @@ neither side can change its pick after seeing the opponent's. Every round produc
 a proof hash that anyone can recompute — no server has to be trusted for the result.
 
 **Play it:** https://agungvg.github.io/proof-arena/
+
+The mark: an octagonal arena ring, two opposing chevrons for the sealed
+moves (amber vs red), and a proof diamond on the seam where both
+commitments meet — `assets/logo.svg`, `favicon.svg`, `assets/og.png`.
 
 ![Proof Arena](docs/screenshot.png)
 

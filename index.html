@@ -5,49 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Proof Arena — duels nobody can rig</title>
 <meta name="description" content="Commit-reveal duels for Parano1d BEYONDQUANTUM. Both moves are hashed before either is revealed, so every result carries a proof anyone can recompute.">
+<meta name="theme-color" content="#14100c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof Arena — duels nobody can rig">
+<meta property="og:description" content="Both moves are hash-locked before either is revealed. Commit, reveal, proof — anyone can recompute the result.">
+<meta property="og:url" content="https://agungvg.github.io/proof-arena/">
+<meta property="og:image" content="https://agungvg.github.io/proof-arena/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proof Arena — duels nobody can rig">
+<meta name="twitter:description" content="Commit-reveal duels: both moves hash-locked before reveal, every result recomputable.">
+<meta name="twitter:image" content="https://agungvg.github.io/proof-arena/assets/og.png">
 <style>
 :root{
   --ink:#14100c; --panel:#1e1811; --panel2:#282017; --line:#3d3222;
   --bone:#f2e7d3; --muted:#b8a888; --amber:#e8a33d; --red:#c8432b;
   --green:#8fbc67; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:Georgia,"Times New Roman",serif;
+  --serif:Georgia,"Noto Serif","Times New Roman",serif;
+  --amber2:#f4bc62; --shadow:0 18px 44px rgba(0,0,0,.42);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--bone);
+body{margin:0;color:var(--bone);min-height:100vh;
+  background:
+    radial-gradient(880px 480px at 50% -120px,rgba(232,163,61,.13),transparent 62%),
+    radial-gradient(700px 520px at 108% 30%,rgba(200,67,43,.07),transparent 60%),
+    var(--ink);
   font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:920px;margin:0 auto;padding:18px 16px 56px}
-header{border-bottom:3px double var(--line);padding:22px 0 16px;text-align:center}
-.kicker{letter-spacing:.3em;font-size:11px;color:var(--amber);text-transform:uppercase}
-h1{margin:6px 0 4px;font-size:clamp(40px,9vw,66px);letter-spacing:.04em;
-  font-family:var(--serif);font-weight:700;line-height:1.05}
+::selection{background:var(--amber);color:#1a1206}
+.wrap{max-width:920px;margin:0 auto;padding:18px 20px 56px}
+header{border-bottom:3px double var(--line);padding:30px 0 20px;text-align:center}
+.logo{width:92px;height:92px;display:block;margin:0 auto 14px;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.5));
+  transition:transform .35s ease}
+.logo:hover{transform:rotate(-3deg) scale(1.04)}
+.kicker{letter-spacing:.32em;font-size:11px;color:var(--amber);text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:14px}
+.kicker::before,.kicker::after{content:"";height:1px;width:44px;
+  background:linear-gradient(90deg,transparent,var(--line))}
+.kicker::after{background:linear-gradient(90deg,var(--line),transparent)}
+h1{margin:10px 0 8px;font-size:clamp(42px,9vw,70px);letter-spacing:.045em;
+  font-family:var(--serif);font-weight:700;line-height:1.04;
+  text-shadow:0 3px 26px rgba(0,0,0,.55)}
 h1 .thin{color:var(--amber)}
-.tag{color:var(--muted);max-width:580px;margin:0 auto}
+.tag{color:var(--muted);max-width:580px;margin:0 auto;font-size:17px}
+.tag em{color:var(--amber2)}
 .live-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .live-strip span{font-size:12px;letter-spacing:.06em;color:var(--muted);
-  border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+  background:rgba(30,24,17,.72)}
+.live-strip span::before{content:"";display:inline-block;width:7px;height:7px;
+  border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+.live-strip span.soon::before{background:var(--amber)}
 .live-strip b{color:var(--green);font-weight:600}
 .live-strip .soon b{color:var(--amber)}
-nav{display:flex;gap:6px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap}
-nav button{background:transparent;color:var(--muted);border:1px solid var(--line);
+nav{display:flex;gap:6px;justify-content:center;margin:20px auto 8px;flex-wrap:wrap;
+  position:sticky;top:12px;z-index:40;width:fit-content;max-width:100%;
+  padding:6px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(26,20,13,.86);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+nav button{background:transparent;color:var(--muted);border:1px solid transparent;
   min-height:48px;padding:10px 18px;border-radius:999px;font-size:15px;cursor:pointer;
-  display:flex;align-items:center;gap:8px}
+  display:flex;align-items:center;gap:8px;transition:color .15s,background .15s,transform .1s}
+nav button:hover{color:var(--bone)}
+nav button:active{transform:scale(.97)}
 nav button .ic{font-size:16px;line-height:1}
-nav button[aria-selected="true"]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:700}
+nav button[aria-selected="true"]{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#1a1206;border-color:var(--amber);font-weight:700;box-shadow:0 6px 18px rgba(232,163,61,.28)}
 nav button:focus-visible,.moves button:focus-visible,.cta:focus-visible,
 .ghost:focus-visible,.chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 section{display:none}
 section.on{display:block;animation:fadeUp .28s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
-.card h2{font-family:var(--serif);margin:0 0 10px;font-size:24px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel) 34%);
+  border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(242,231,211,.06)}
+.card h2{font-family:var(--serif);margin:0 0 10px;font-size:25px;letter-spacing:.01em}
 .score{display:flex;justify-content:space-between;align-items:center;text-align:center}
 .score .who{flex:1;min-width:0}
 .score .name{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .score .pts{font-size:52px;font-family:var(--serif);line-height:1.1}
 .score .pts.bump{animation:bump .45s ease}
 @keyframes bump{30%{transform:scale(1.25);color:var(--amber)}}
-.score .mid{color:var(--amber);font-size:13px;letter-spacing:.2em;padding:0 8px}
+.score .mid{color:var(--amber);font-size:13px;letter-spacing:.2em;padding:0 10px;
+  border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .pips{display:flex;gap:6px;justify-content:center;margin-top:6px}
 .pips i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line);display:block}
 .pips i.on{background:var(--amber);border-color:var(--amber)}
@@ -55,32 +97,45 @@ section.on{display:block;animation:fadeUp .28s ease both}
 .streak-line b{color:var(--amber)}
 .diff{display:flex;gap:6px;margin:16px 0 4px}
 .diff button{flex:1;min-height:48px;background:transparent;color:var(--muted);
-  border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;padding:6px 4px}
+  border:1px solid var(--line);border-radius:12px;font-size:14px;cursor:pointer;padding:6px 4px;
+  transition:border-color .15s,color .15s,background .15s,transform .1s}
+.diff button:hover{color:var(--bone);border-color:var(--amber)}
+.diff button:active{transform:scale(.98)}
 .diff button small{display:block;font-size:11px;margin-top:1px}
 .diff button[aria-pressed="true"]{background:var(--panel2);color:var(--bone);
   border-color:var(--amber);font-weight:700}
 .diff button[aria-pressed="true"] small{color:var(--amber)}
 .diff-note{color:var(--muted);font-size:13px;margin:6px 0 0;text-align:center}
 .commit{font-family:var(--mono);font-size:12px;color:var(--muted);
-  background:#120e09;border:1px dashed var(--line);border-radius:10px;padding:12px;margin:14px 0}
+  background:#120e09;border:1px dashed var(--line);border-left:3px solid var(--amber);
+  border-radius:12px;padding:13px 14px;margin:14px 0}
 .commit .lbl{font-family:inherit;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 .commit b{color:var(--amber);font-weight:600;word-break:break-all;display:block;margin-top:3px}
 .commit .row+.row{margin-top:10px}
 .moves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.moves button{background:var(--panel2);color:var(--bone);border:1px solid var(--line);
-  border-radius:12px;padding:16px 6px;min-height:96px;cursor:pointer;font-size:17px;
-  text-transform:capitalize;transition:border-color .15s,transform .15s}
-.moves button:hover:not(:disabled){border-color:var(--amber);transform:translateY(-2px)}
+.moves button{background:linear-gradient(180deg,#2e2417,var(--panel2));color:var(--bone);
+  border:1px solid var(--line);border-radius:14px;padding:16px 6px;min-height:100px;
+  cursor:pointer;font-size:17px;text-transform:capitalize;
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+.moves button:hover:not(:disabled){border-color:var(--amber);transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.moves button:active:not(:disabled){transform:translateY(-1px) scale(.985)}
 .moves button:disabled{opacity:.45;cursor:default}
-.moves button.picked{border-color:var(--amber);background:#332712;opacity:1}
+.moves button.picked{border-color:var(--amber);background:#3a2b12;opacity:1;box-shadow:0 0 0 1px var(--amber),0 12px 26px rgba(0,0,0,.4)}
 .moves .glyph{display:block;font-size:28px;margin-bottom:4px}
 .moves small{display:block;color:var(--muted);font-size:12px;margin-top:2px;text-transform:none}
-.cta{width:100%;background:var(--red);color:#fff;border:0;border-radius:12px;
-  min-height:54px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
-.cta:disabled{background:#4a3a2c;color:var(--muted);cursor:default}
+.cta{width:100%;background:linear-gradient(180deg,#d9512f,var(--red));color:#fff;border:0;
+  border-radius:14px;min-height:56px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;
+  letter-spacing:.02em;box-shadow:0 12px 28px rgba(200,67,43,.32);
+  transition:filter .15s,transform .1s,box-shadow .15s}
+.cta:hover:not(:disabled){filter:brightness(1.09)}
+.cta:active:not(:disabled){transform:scale(.99)}
+.cta:disabled{background:#4a3a2c;color:var(--muted);cursor:default;box-shadow:none}
 .ghost{width:100%;background:transparent;color:var(--bone);border:1px solid var(--line);
-  border-radius:12px;min-height:50px;padding:12px;font-size:15px;cursor:pointer;margin-top:10px}
-.ghost:hover{border-color:var(--amber)}
+  border-radius:14px;min-height:52px;padding:12px;font-size:15px;cursor:pointer;margin-top:10px;
+  transition:border-color .15s,background .15s,transform .1s}
+.ghost:hover{border-color:var(--amber);background:rgba(232,163,61,.06)}
+.ghost:active{transform:scale(.99)}
 .faceoff{display:none;align-items:center;justify-content:center;gap:18px;margin:16px 0 4px;text-align:center}
 .faceoff.show{display:flex}
 .faceoff .side{min-width:96px;animation:flipIn .5s ease both}
@@ -98,10 +153,13 @@ section.on{display:block;animation:fadeUp .28s ease both}
 .actions.show{display:flex}
 .chip{flex:1;min-width:140px;min-height:48px;background:var(--panel2);color:var(--bone);
   border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;padding:10px}
+.chip{transition:border-color .15s,transform .1s}
 .chip:hover{border-color:var(--amber)}
+.chip:active{transform:scale(.98)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;
-  padding:12px 8px;text-align:center}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:14px;padding:13px 8px;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(242,231,211,.05)}
 .stat .v{font-family:var(--serif);font-size:26px;line-height:1.15}
 .stat .k{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
 .empty{text-align:center;color:var(--muted);padding:26px 14px;border:1px dashed var(--line);
@@ -127,7 +185,10 @@ th{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:upperca
 td.num,th.num{text-align:right}
 label{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
 input,textarea{width:100%;background:#120e09;color:var(--bone);border:1px solid var(--line);
-  border-radius:10px;padding:13px;font-family:var(--mono);font-size:14px;min-height:50px}
+  border-radius:12px;padding:13px;font-family:var(--mono);font-size:14px;min-height:50px;
+  transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{outline:none;border-color:var(--amber);
+  box-shadow:0 0 0 3px rgba(232,163,61,.18)}
 .verdict{font-weight:700;margin-top:14px;min-height:24px}
 .verdict.ok{color:var(--green)} .verdict.bad{color:var(--red)}
 ol.steps{padding-left:22px} ol.steps li{margin:10px 0}
@@ -138,23 +199,31 @@ code{font-family:var(--mono);font-size:.92em;background:#120e09;padding:1px 6px;
   padding:12px 20px;border-radius:999px;pointer-events:none;transition:.25s;z-index:50;
   max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);
-  margin-top:28px;padding-top:16px;text-align:center}
-footer a{color:var(--amber)}
+footer{color:var(--muted);font-size:13px;border-top:3px double var(--line);
+  margin-top:34px;padding:24px 0 6px;text-align:center;line-height:1.7}
+footer .flogo{width:46px;height:46px;display:block;margin:0 auto 8px}
+footer .fname{font-family:var(--serif);font-size:17px;letter-spacing:.14em;color:var(--bone)}
+footer .fname span{color:var(--amber)}
+footer a{color:var(--amber);text-decoration:none}
+footer a:hover{text-decoration:underline}
 @media (max-width:640px){
   .wrap{padding:10px 12px 108px}
   header{padding:14px 0 12px}
   .kicker{letter-spacing:.18em;font-size:10px}
   .tag{font-size:15px}
   .live-strip{display:none}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;flex-wrap:nowrap;
-    background:#1a140d;border-top:1px solid var(--line);
+  nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;margin:0;flex-wrap:nowrap;
+    width:auto;border:0;border-radius:0;box-shadow:0 -8px 28px rgba(0,0,0,.45);
+    background:rgba(26,20,13,.94);border-top:1px solid var(--line);
     padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   nav button{flex:1;flex-direction:column;gap:2px;min-height:56px;padding:7px 2px;
     border:0;border-radius:12px;font-size:12px}
   nav button .ic{font-size:19px}
-  header{padding:8px 0 10px}
-  h1{font-size:36px}
+  header{padding:10px 0 12px}
+  .logo{width:58px;height:58px;margin-bottom:8px}
+  .kicker{font-size:9px;letter-spacing:.13em;white-space:nowrap;gap:8px}
+  .kicker::before,.kicker::after{width:14px}
+  h1{font-size:35px;margin:6px 0 5px}
   .tag{font-size:14px;line-height:1.45}
   .card{padding:14px;margin:10px 0}
   .score .pts{font-size:38px}
@@ -180,6 +249,7 @@ footer a{color:var(--amber)}
 <body>
 <div class="wrap">
 <header>
+  <img class="logo" src="assets/logo.svg" alt="Proof Arena logo — two sealed moves around a proof diamond" width="92" height="92">
   <div class="kicker">Parano1d BEYONDQUANTUM · Gaming &amp; NFTs</div>
   <h1>PROOF <span class="thin">ARENA</span></h1>
   <p class="tag">Duels nobody can rig. Both moves are hashed and locked
@@ -348,8 +418,13 @@ footer a{color:var(--amber)}
 </section>
 
 <footer>
-  Proof Arena · <a href="https://github.com/agungvg/proof-arena">source on GitHub</a> ·
-  built for Parano1d BEYONDQUANTUM
+  <img class="flogo" src="assets/logo.svg" alt="" width="46" height="46">
+  <div class="fname">PROOF <span>ARENA</span></div>
+  <div>Two sealed moves, one proof — duels nobody can rig.</div>
+  <div><a href="https://github.com/agungvg/proof-arena">Source on GitHub</a> ·
+  built for Parano1d BEYONDQUANTUM (Gaming &amp; NFTs)</div>
+  <div>Live: commit-reveal duels · proof verifier · match history ·
+  Roadmap: NFT rewards · on-chain settlement</div>
 </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
