@@ -83,7 +83,7 @@ button{font:inherit}.big{background:linear-gradient(180deg,#fff3a0,#ffd94d 45%,#
  <h1>PROOF ARENA KART</h1><div class="sub">VERIFIABLE 4 vs 4 TEAM RACE · COMMIT · RACE · PROVE</div>
  <div id="cards"></div>
  <div class="row"><button class="big" id="start">RACE!</button><button class="ghost" id="online">🌐 Online 4v4</button><button class="ghost" id="daily">Daily Race</button><button class="ghost" id="how">How to play</button><button class="ghost" id="sound">Sound: On</button></div>
- <div id="meta"></div>
+ <div id="keys-bar" aria-label="Keyboard controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> drive</span><span><kbd>Shift</kbd> drift</span><span><kbd>Space</kbd> use item</span></div><div id="meta"></div>
 </div>
 <div id="hud">
  <div class="chip" id="pos">8th</div><div class="chip" id="lap">LAP 1/3</div>
@@ -8394,4 +8394,27 @@ setInterval(async()=>{
 },400);
 })();
 </script>
+
+<style>
+#keys-bar{display:none}
+@media(min-width:1024px){
+ #menu{padding:28px 40px 22px}
+ #menu h1{font-size:64px;line-height:1.05}
+ #menu .sub{font-size:16px;letter-spacing:.14em;margin:6px 0 16px}
+ #pak{max-width:1240px}
+ #pak .proofbar{padding:14px 18px}
+ #pak-nfts{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;padding:6px 0 14px}
+ .nft{flex:none;min-width:0}
+ .nft .face{font-size:52px}
+ #menu .row{max-width:1240px}
+ #keys-bar{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:14px auto 6px;color:#dff4ff;font-weight:800;font-size:14px;text-shadow:0 1px 6px #000}
+ #keys-bar kbd{display:inline-block;background:#0c2447;border:1.5px solid #7fd8ff88;border-bottom-width:3px;border-radius:7px;padding:2px 8px;margin:0 2px;font-family:inherit;color:#fff}
+ #touch{display:none!important}
+ #map{width:180px;height:145px;top:76px;right:18px}
+ #pos{font-size:34px;top:16px;left:18px}#lap{top:16px;right:18px;font-size:18px}
+ #team{top:84px;left:18px;font-size:15px}
+ #item{bottom:26px;right:22px;font-size:18px;padding:10px 16px}
+ .sheet{max-width:640px}
+}
+</style>
 </body></html>
