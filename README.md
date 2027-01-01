@@ -9,15 +9,26 @@ a proof hash that anyone can recompute — no server has to be trusted for the r
 
 ![Proof Arena](docs/screenshot.png)
 
+![Proof Arena on mobile](docs/screenshot-mobile.png)
+
 ## What's live
 
 - **Best-of-3 duels** in the browser: the House commitment hash is on screen
   before you move; reveal shows both moves, both salts, hash checks, and the
-  round proof.
-- **Proof verifier tab** — paste a move, salt, and commitment; the page
-  recomputes the hash locally. Works for records from the Python core too.
-- **Standings** — local season table (localStorage in the browser,
-  `Season` class in Python): 3 points per match win.
+  round proof. Three difficulties (Casual / Sharp / Ruthless) change how the
+  House guesses from your *past* revealed moves — it still commits before you
+  move, so the proof holds at every level.
+- **Proof verifier tab** — paste a move, salt, and commitment, or a full
+  proof JSON; the page recomputes everything locally. A proof copied from the
+  page verifies in the Python core unchanged (canonical JSON, pinned by test).
+- **Match history** — every finished match stored locally with its round
+  proofs; copy proof JSON or share the result text from any entry.
+- **Standings + streaks** — local season table, win rate, current/best
+  streaks for you and the House, and a by-difficulty record (localStorage in
+  the browser, `Season` / `streaks()` in Python): 3 points per match win.
+- **Mobile-first layout** — thumb-reach bottom navigation, 44px+ touch
+  targets, the whole duel on one 390px screen, animations that respect
+  `prefers-reduced-motion`.
 - **Python core** (`proof_arena.py`, stdlib only): `Duel`, `Match` (best-of
   series, draws replay), `Season` standings, `verify_proof()` for published
   records, and a CLI.
@@ -28,7 +39,7 @@ a proof hash that anyone can recompute — no server has to be trusted for the r
 python3 proof_arena.py            # scripted best-of-3, prints commitments + proofs
 python3 proof_arena.py verify --commitment strike <salt> <commitment-hex>
 echo '<round-record-json>' | python3 proof_arena.py verify
-python3 -m pytest -q              # 11 tests
+python3 -m pytest -q              # 14 tests
 ```
 
 Tests cover the attacks that matter: revealing a different move than committed,

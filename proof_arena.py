@@ -13,6 +13,11 @@ import sys
 MOVES = ("strike", "guard", "surge")
 BEATS = {"strike": "surge", "surge": "guard", "guard": "strike"}
 POINTS = {"win": 3, "draw": 1, "loss": 0}
+COUNTER = {"strike": "guard", "guard": "surge", "surge": "strike"}
+# How often the House counters its prediction of your next move.
+# It commits before you move and only learns from revealed rounds,
+# so difficulty never breaks the commit-reveal guarantee.
+DIFFICULTIES = {"casual": 0.0, "sharp": 0.6, "ruthless": 0.85}
 
 
 def commit(move: str, salt: str) -> str:
@@ -56,6 +61,47 @@ def verify_proof(record: dict) -> bool:
         return secrets.compare_digest(proof_hash(record), record["proof"])
     except (KeyError, TypeError, ValueError):
         return False
+
+
+def predicted_move(history: list[str]) -> str | None:
+    """The move a player plays most often (ties: first in MOVES order)."""
+    if not history:
+        return None
+    counts = {m: history.count(m) for m in MOVES}
+    return max(MOVES, key=lambda m: counts[m])
+
+
+def house_move(history: list[str], difficulty: str = "casual", rng=None) -> str:
+    """Pick the House move. `history` is the opponent's past revealed moves.
+
+    Casual is uniform random; sharp/ruthless counter the predicted move
+    with probability DIFFICULTIES[difficulty] (needs >= 2 past moves).
+    The pick is still committed before the opponent moves.
+    """
+    if difficulty not in DIFFICULTIES:
+        raise ValueError(f"unknown difficulty: {difficulty!r}")
+    rng = rng or secrets.SystemRandom()
+    rate = DIFFICULTIES[difficulty]
+    guess = predicted_move(history)
+    if rate and guess is not None and len(history) >= 2 and rng.random() < rate:
+        return COUNTER[guess]
+    return rng.choice(MOVES)
+
+
+def streaks(results: list[str]) -> dict:
+    """Current and best win streaks from match winners, oldest first.
+
+    `results` holds the winning side per match ("a" or "b").
+    """
+    out = {"current": None, "current_len": 0, "best": {"a": 0, "b": 0}}
+    run, who = 0, None
+    for r in results:
+        run = run + 1 if r == who else 1
+        who = r
+        out["best"][r] = max(out["best"][r], run)
+    if results:
+        out["current"], out["current_len"] = who, run
+    return out
 
 
 class Duel:

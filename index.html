@@ -2,71 +2,179 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Proof Arena — duels nobody can rig</title>
 <meta name="description" content="Commit-reveal duels for Parano1d BEYONDQUANTUM. Both moves are hashed before either is revealed, so every result carries a proof anyone can recompute.">
 <style>
 :root{
-  --ink:#14100c; --panel:#1e1811; --panel2:#262017; --line:#3d3222;
+  --ink:#14100c; --panel:#1e1811; --panel2:#282017; --line:#3d3222;
   --bone:#f2e7d3; --muted:#b8a888; --amber:#e8a33d; --red:#c8432b;
-  --green:#7fae5a; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --green:#8fbc67; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --serif:Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--bone);
   font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
-header{border-bottom:3px double var(--line);padding:26px 0 18px;text-align:center}
-.kicker{letter-spacing:.32em;font-size:11px;color:var(--amber);text-transform:uppercase}
-h1{margin:6px 0 4px;font-size:clamp(38px,9vw,64px);letter-spacing:.04em;
-  font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 56px}
+header{border-bottom:3px double var(--line);padding:22px 0 16px;text-align:center}
+.kicker{letter-spacing:.3em;font-size:11px;color:var(--amber);text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:clamp(40px,9vw,66px);letter-spacing:.04em;
+  font-family:var(--serif);font-weight:700;line-height:1.05}
 h1 .thin{color:var(--amber)}
-.tag{color:var(--muted);max-width:560px;margin:0 auto}
-nav{display:flex;gap:6px;justify-content:center;margin:20px 0 14px;flex-wrap:wrap}
+.tag{color:var(--muted);max-width:580px;margin:0 auto}
+.live-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.live-strip span{font-size:12px;letter-spacing:.06em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.live-strip b{color:var(--green);font-weight:600}
+.live-strip .soon b{color:var(--amber)}
+nav{display:flex;gap:6px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap}
 nav button{background:transparent;color:var(--muted);border:1px solid var(--line);
-  padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer}
+  min-height:48px;padding:10px 18px;border-radius:999px;font-size:15px;cursor:pointer;
+  display:flex;align-items:center;gap:8px}
+nav button .ic{font-size:16px;line-height:1}
 nav button[aria-selected="true"]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:700}
+nav button:focus-visible,.moves button:focus-visible,.cta:focus-visible,
+.ghost:focus-visible,.chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 section{display:none}
-section.on{display:block}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:12px 0}
+section.on{display:block;animation:fadeUp .28s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.card h2{font-family:var(--serif);margin:0 0 10px;font-size:24px}
 .score{display:flex;justify-content:space-between;align-items:center;text-align:center}
-.score .who{flex:1}
+.score .who{flex:1;min-width:0}
 .score .name{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.score .pts{font-size:44px;font-family:Georgia,serif;line-height:1.1}
-.score .mid{color:var(--amber);font-size:13px;letter-spacing:.2em}
-.commit{font-family:var(--mono);font-size:12px;word-break:break-all;color:var(--muted);
-  background:#120e09;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}
-.commit b{color:var(--amber);font-weight:600}
+.score .pts{font-size:52px;font-family:var(--serif);line-height:1.1}
+.score .pts.bump{animation:bump .45s ease}
+@keyframes bump{30%{transform:scale(1.25);color:var(--amber)}}
+.score .mid{color:var(--amber);font-size:13px;letter-spacing:.2em;padding:0 8px}
+.pips{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.pips i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line);display:block}
+.pips i.on{background:var(--amber);border-color:var(--amber)}
+.streak-line{text-align:center;color:var(--muted);font-size:13px;margin-top:8px;min-height:20px}
+.streak-line b{color:var(--amber)}
+.diff{display:flex;gap:6px;margin:16px 0 4px}
+.diff button{flex:1;min-height:48px;background:transparent;color:var(--muted);
+  border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;padding:6px 4px}
+.diff button small{display:block;font-size:11px;margin-top:1px}
+.diff button[aria-pressed="true"]{background:var(--panel2);color:var(--bone);
+  border-color:var(--amber);font-weight:700}
+.diff button[aria-pressed="true"] small{color:var(--amber)}
+.diff-note{color:var(--muted);font-size:13px;margin:6px 0 0;text-align:center}
+.commit{font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:#120e09;border:1px dashed var(--line);border-radius:10px;padding:12px;margin:14px 0}
+.commit .lbl{font-family:inherit;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.commit b{color:var(--amber);font-weight:600;word-break:break-all;display:block;margin-top:3px}
+.commit .row+.row{margin-top:10px}
 .moves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .moves button{background:var(--panel2);color:var(--bone);border:1px solid var(--line);
-  border-radius:10px;padding:16px 6px;cursor:pointer;font-size:16px}
-.moves button:hover:not(:disabled){border-color:var(--amber)}
+  border-radius:12px;padding:16px 6px;min-height:96px;cursor:pointer;font-size:17px;
+  text-transform:capitalize;transition:border-color .15s,transform .15s}
+.moves button:hover:not(:disabled){border-color:var(--amber);transform:translateY(-2px)}
 .moves button:disabled{opacity:.45;cursor:default}
-.moves .glyph{display:block;font-size:26px;margin-bottom:4px}
-.moves small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.cta{width:100%;background:var(--red);color:#fff;border:0;border-radius:10px;
-  padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+.moves button.picked{border-color:var(--amber);background:#332712;opacity:1}
+.moves .glyph{display:block;font-size:28px;margin-bottom:4px}
+.moves small{display:block;color:var(--muted);font-size:12px;margin-top:2px;text-transform:none}
+.cta{width:100%;background:var(--red);color:#fff;border:0;border-radius:12px;
+  min-height:54px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
 .cta:disabled{background:#4a3a2c;color:var(--muted);cursor:default}
 .ghost{width:100%;background:transparent;color:var(--bone);border:1px solid var(--line);
-  border-radius:10px;padding:12px;font-size:15px;cursor:pointer;margin-top:10px}
-.result{text-align:center;font-size:19px;margin:14px 0 4px;min-height:28px}
+  border-radius:12px;min-height:50px;padding:12px;font-size:15px;cursor:pointer;margin-top:10px}
+.ghost:hover{border-color:var(--amber)}
+.faceoff{display:none;align-items:center;justify-content:center;gap:18px;margin:16px 0 4px;text-align:center}
+.faceoff.show{display:flex}
+.faceoff .side{min-width:96px;animation:flipIn .5s ease both}
+.faceoff .side.house{animation-delay:.12s}
+@keyframes flipIn{from{opacity:0;transform:rotateX(70deg) translateY(8px)}to{opacity:1;transform:none}}
+.faceoff .g{font-size:44px;line-height:1.1;display:block}
+.faceoff .m{text-transform:capitalize;font-weight:700}
+.faceoff .who2{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.faceoff .vs{color:var(--amber);font-family:var(--serif);font-style:italic;font-size:20px}
+.result{text-align:center;font-size:19px;margin:12px 0 4px;min-height:28px}
 .result .win{color:var(--green);font-weight:700}
 .result .lose{color:var(--red);font-weight:700}
-.log{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:pre-wrap;word-break:break-all}
+.log{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:pre-wrap;word-break:break-all;margin-top:10px}
+.actions{display:none;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions.show{display:flex}
+.chip{flex:1;min-width:140px;min-height:48px;background:var(--panel2);color:var(--bone);
+  border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;padding:10px}
+.chip:hover{border-color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:12px 8px;text-align:center}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.15}
+.stat .k{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.empty{text-align:center;color:var(--muted);padding:26px 14px;border:1px dashed var(--line);
+  border-radius:12px;margin:12px 0}
+.empty .big{font-family:var(--serif);font-size:20px;color:var(--bone);display:block;margin-bottom:4px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:var(--panel)}
+.hist .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.hist .res{font-weight:700}
+.hist .res.w{color:var(--green)} .hist .res.l{color:var(--red)}
+.hist .meta{color:var(--muted);font-size:13px}
+.hist .proofline{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all;margin-top:6px}
+.hist details{margin-top:8px}
+.hist summary{cursor:pointer;color:var(--amber);font-size:14px;min-height:44px;
+  display:flex;align-items:center}
+.hist pre{background:#120e09;border:1px solid var(--line);border-radius:8px;padding:10px;
+  font-size:11px;overflow-x:auto;color:var(--muted)}
+.hist .rowbtns{display:flex;gap:8px;margin-top:8px}
+.hist .rowbtns .chip{min-width:0}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 td.num,th.num{text-align:right}
-label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
 input,textarea{width:100%;background:#120e09;color:var(--bone);border:1px solid var(--line);
-  border-radius:8px;padding:11px;font-family:var(--mono);font-size:13px}
-.verdict{font-weight:700;margin-top:12px;min-height:24px}
+  border-radius:10px;padding:13px;font-family:var(--mono);font-size:14px;min-height:50px}
+.verdict{font-weight:700;margin-top:14px;min-height:24px}
 .verdict.ok{color:var(--green)} .verdict.bad{color:var(--red)}
 ol.steps{padding-left:22px} ol.steps li{margin:10px 0}
 code{font-family:var(--mono);font-size:.92em;background:#120e09;padding:1px 6px;border-radius:5px}
+.note{color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;
+  background:var(--amber);color:#1a1206;font-weight:700;font-size:14px;
+  padding:12px 20px;border-radius:999px;pointer-events:none;transition:.25s;z-index:50;
+  max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);
   margin-top:28px;padding-top:16px;text-align:center}
 footer a{color:var(--amber)}
-@media (max-width:520px){.score .pts{font-size:34px}.moves button{padding:12px 2px;font-size:14px}}
+@media (max-width:640px){
+  .wrap{padding:10px 12px 108px}
+  header{padding:14px 0 12px}
+  .kicker{letter-spacing:.18em;font-size:10px}
+  .tag{font-size:15px}
+  .live-strip{display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;flex-wrap:nowrap;
+    background:#1a140d;border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  nav button{flex:1;flex-direction:column;gap:2px;min-height:56px;padding:7px 2px;
+    border:0;border-radius:12px;font-size:12px}
+  nav button .ic{font-size:19px}
+  header{padding:8px 0 10px}
+  h1{font-size:36px}
+  .tag{font-size:14px;line-height:1.45}
+  .card{padding:14px;margin:10px 0}
+  .score .pts{font-size:38px}
+  .streak-line{margin-top:4px;font-size:12px;min-height:18px}
+  .diff{margin-top:10px}
+  .diff button{min-height:46px}
+  .diff-note{display:none}
+  .commit{margin:10px 0;padding:10px;font-size:11px}
+  .moves{margin:10px 0;gap:8px}
+  .moves button{min-height:80px;padding:10px 2px;font-size:15px}
+  .moves .glyph{font-size:24px}
+  .stats{grid-template-columns:repeat(4,1fr);gap:6px}
+  .stat .v{font-size:20px}
+  .stat .k{font-size:9px;letter-spacing:.06em}
+  .faceoff .side{min-width:78px}
+  .toast{bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -76,40 +184,80 @@ footer a{color:var(--amber)}
   <h1>PROOF <span class="thin">ARENA</span></h1>
   <p class="tag">Duels nobody can rig. Both moves are hashed and locked
   <em>before</em> either is revealed — then anyone can recompute the result.</p>
+  <div class="live-strip" aria-label="Feature status">
+    <span><b>Live</b> commit-reveal duels</span>
+    <span><b>Live</b> proof verifier</span>
+    <span><b>Live</b> match history</span>
+    <span class="soon"><b>Roadmap</b> NFT rewards · on-chain settlement</span>
+  </div>
 </header>
 
-<nav role="tablist">
-  <button role="tab" aria-selected="true" data-tab="play">Play</button>
-  <button role="tab" aria-selected="false" data-tab="verify">Verify a proof</button>
-  <button role="tab" aria-selected="false" data-tab="standings">Standings</button>
-  <button role="tab" aria-selected="false" data-tab="guide">How it works</button>
+<nav role="tablist" aria-label="Proof Arena sections">
+  <button role="tab" aria-selected="true" data-tab="play"><span class="ic">⚔</span>Play</button>
+  <button role="tab" aria-selected="false" data-tab="verify"><span class="ic">✓</span>Verify</button>
+  <button role="tab" aria-selected="false" data-tab="history"><span class="ic">☰</span>History</button>
+  <button role="tab" aria-selected="false" data-tab="standings"><span class="ic">★</span>Standings</button>
+  <button role="tab" aria-selected="false" data-tab="guide"><span class="ic">?</span>Guide</button>
 </nav>
 
 <section id="tab-play" class="on">
   <div class="card">
     <div class="score">
-      <div class="who"><div class="name">You</div><div class="pts" id="pts-you">0</div></div>
+      <div class="who"><div class="name">You</div><div class="pts" id="pts-you">0</div>
+        <div class="pips" id="pips-you"><i></i><i></i></div></div>
       <div class="mid">BEST OF 3<br><span id="round-label">Round 1</span></div>
-      <div class="who"><div class="name">The House</div><div class="pts" id="pts-bot">0</div></div>
+      <div class="who"><div class="name">The House</div><div class="pts" id="pts-bot">0</div>
+        <div class="pips" id="pips-bot"><i></i><i></i></div></div>
     </div>
+    <div class="streak-line" id="streak-line"></div>
+
+    <div class="diff" role="group" aria-label="House difficulty">
+      <button data-diff="casual" aria-pressed="true">Casual<small>house plays at random</small></button>
+      <button data-diff="sharp" aria-pressed="false">Sharp<small>reads your habits</small></button>
+      <button data-diff="ruthless" aria-pressed="false">Ruthless<small>counters your pattern</small></button>
+    </div>
+    <p class="diff-note" id="diff-note">The House still commits before you move — difficulty only
+    changes how it guesses from your <em>past</em> moves. It can never see this round's pick.</p>
+
     <div class="commit" id="commit-box">The House is locking its move…</div>
     <div class="moves" id="moves"></div>
     <button class="cta" id="reveal" disabled>Reveal both moves</button>
-    <div class="result" id="result"></div>
+
+    <div class="faceoff" id="faceoff" aria-live="polite">
+      <div class="side"><span class="g" id="fo-you-g"></span>
+        <span class="m" id="fo-you-m"></span><br><span class="who2">You</span></div>
+      <div class="vs">vs</div>
+      <div class="side house"><span class="g" id="fo-bot-g"></span>
+        <span class="m" id="fo-bot-m"></span><br><span class="who2">The House</span></div>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
     <div class="log" id="log"></div>
+
+    <div class="actions" id="round-actions">
+      <button class="chip" id="copy-proof">Copy proof JSON</button>
+      <button class="chip" id="share-result">Share result</button>
+    </div>
     <button class="ghost" id="next" hidden>Next round</button>
     <button class="ghost" id="rematch" hidden>Rematch</button>
   </div>
-  <p style="color:var(--muted);font-size:14px">Strike beats Surge · Surge beats Guard ·
-  Guard beats Strike. Draws replay. The hash above is published before you move —
-  the House cannot change its pick after seeing yours, and the reveal proves it.</p>
+
+  <div class="stats" id="stats-strip" aria-label="Your record against the House"></div>
+
+  <div class="card">
+    <h2>Recent matches</h2>
+    <div id="recent-box"></div>
+  </div>
+  <p class="note">Strike beats Surge · Surge beats Guard · Guard beats Strike.
+  Draws replay. The hash above is published before you move — the House cannot
+  change its pick after seeing yours, and the reveal proves it.</p>
 </section>
 
 <section id="tab-verify">
   <div class="card">
-    <p style="margin-top:0">Paste a revealed move, its salt, and the commitment that was
-    published before the reveal. This page recomputes
-    <code>SHA-256(move:salt)</code> in your browser — no server involved.</p>
+    <h2>Verify a commitment</h2>
+    <p class="note" style="margin-top:0">Paste a revealed move, its salt, and the commitment
+    published before the reveal. This page recomputes <code>SHA-256(move:salt)</code>
+    in your browser — no server involved.</p>
     <label for="v-move">Move</label>
     <input id="v-move" placeholder="strike / guard / surge" autocomplete="off">
     <label for="v-salt">Salt</label>
@@ -120,24 +268,48 @@ footer a{color:var(--amber)}
     <div class="verdict" id="v-verdict"></div>
     <div class="log" id="v-log"></div>
   </div>
+  <div class="card">
+    <h2>Verify a full proof</h2>
+    <p class="note" style="margin-top:0">Paste a proof JSON copied from a round or from
+    History. The winner, both commitments (when salts are included), and the proof
+    hash are all recomputed here. The same JSON verifies in the Python core:
+    <code>python3 proof_arena.py verify</code>.</p>
+    <label for="v-json">Proof JSON</label>
+    <textarea id="v-json" rows="6" placeholder='{"a":"you","b":"house","moves":{…},"commits":{…},"winner":"a","proof":"…"}'></textarea>
+    <button class="cta" id="v-json-check" style="margin-top:14px">Verify proof</button>
+    <div class="verdict" id="v-json-verdict"></div>
+    <div class="log" id="v-json-log"></div>
+  </div>
+</section>
+
+<section id="tab-history">
+  <div class="card">
+    <h2>Match history</h2>
+    <p class="note" style="margin-top:0">Every finished match, stored in this browser only
+    (localStorage, newest first, last 50). Each entry carries its round proofs —
+    copy one and check it in the Verify tab.</p>
+    <div id="history-box"></div>
+    <button class="ghost" id="clear-history" hidden>Clear history</button>
+  </div>
 </section>
 
 <section id="tab-standings">
   <div class="card">
-    <table>
-      <thead><tr><th>Player</th><th class="num">Matches</th><th class="num">Won</th>
-      <th class="num">Lost</th><th class="num">Points</th></tr></thead>
-      <tbody id="standings-body"></tbody>
-    </table>
-    <p style="color:var(--muted);font-size:14px">Stored in this browser only
-    (localStorage). 3 points per match win. On-chain season standings are on the roadmap below.</p>
+    <h2>Standings</h2>
+    <div id="standings-box"></div>
+    <p class="note">Stored in this browser only (localStorage). 3 points per match win.
+    On-chain season standings are on the roadmap — not live yet.</p>
     <button class="ghost" id="reset-standings">Reset local standings</button>
+  </div>
+  <div class="card">
+    <h2>By difficulty</h2>
+    <div id="difficulty-box"></div>
   </div>
 </section>
 
 <section id="tab-guide">
   <div class="card">
-    <h2 style="margin-top:0">How a duel stays honest</h2>
+    <h2>How a duel stays honest</h2>
     <ol class="steps">
       <li><strong>Commit.</strong> Each side picks a move in secret, adds a random
       salt, and publishes only <code>SHA-256(move:salt)</code>. The hash reveals
@@ -148,20 +320,30 @@ footer a{color:var(--amber)}
       hash — if it matches the commitment, the move was never changed.</li>
       <li><strong>Proof.</strong> The round record (players, moves, commitments,
       winner) is hashed into one proof value. Change any field and the proof
-      stops matching. Try it in the Verify tab.</li>
+      stops matching. Copy the proof JSON and try it in the Verify tab.</li>
       <li><strong>Match.</strong> First to 2 round wins takes the best-of-3.
-      Draws replay and score nothing.</li>
+      Draws replay and score nothing. Finished matches land in History with
+      their proofs attached.</li>
     </ol>
+    <h2>Difficulty, honestly</h2>
+    <p><strong>Casual</strong> — the House picks uniformly at random.
+    <strong>Sharp</strong> — it usually counters the move you play most often.
+    <strong>Ruthless</strong> — it almost always counters your predicted move.
+    In every mode the House commits <em>before</em> you move and only ever
+    learns from rounds already revealed, so the proof still holds. Beat
+    Ruthless by being unpredictable.</p>
     <h2>Run it yourself</h2>
     <p><code>python3 proof_arena.py</code> plays a scripted match and prints every
     commitment and proof. <code>python3 -m pytest -q</code> runs the test suite,
-    including the cheating-reveal and tampered-proof cases.</p>
+    including the cheating-reveal and tampered-proof cases. A proof JSON copied
+    from this page verifies against the Python core unchanged.</p>
     <h2>Honest roadmap</h2>
-    <p>Live today: commit-reveal duels, proof verification, local standings —
-    all in this page and the Python core. <strong>Not live yet:</strong> NFT
-    rewards, Parano1d settlement, and on-chain season standings. Those are the
-    Jan 1–14 build targets, not features you can use today. The first prototype
-    was built in December 2026; this version is the January build.</p>
+    <p>Live today: commit-reveal duels at three difficulties, proof verification,
+    match history, and local standings — all in this page and the Python core.
+    <strong>Not live yet:</strong> NFT rewards, Parano1d settlement, and on-chain
+    season standings. Those are the Jan 1–14 build targets, not features you can
+    use today. The first prototype was built in December 2026; this version is
+    the January build.</p>
   </div>
 </section>
 
@@ -170,12 +352,15 @@ footer a{color:var(--amber)}
   built for Parano1d BEYONDQUANTUM
 </footer>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
 const MOVES = ["strike", "guard", "surge"];
 const BEATS = {strike: "surge", surge: "guard", guard: "strike"};
+const COUNTER = {strike: "guard", guard: "surge", surge: "strike"};
 const GLYPH = {strike: "⚔", guard: "⛨", surge: "⚡"};
+const DIFF_RATE = {casual: 0, sharp: 0.6, ruthless: 0.85};
 const $ = id => document.getElementById(id);
 
 async function sha(text) {
@@ -186,22 +371,54 @@ function salt() {
   return [...crypto.getRandomValues(new Uint8Array(8))]
     .map(b => b.toString(16).padStart(2, "0")).join("");
 }
-
-document.querySelectorAll("nav button").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", "false"));
-    btn.setAttribute("aria-selected", "true");
-    document.querySelectorAll("section").forEach(s => s.classList.remove("on"));
-    $("tab-" + btn.dataset.tab).classList.add("on");
-    if (btn.dataset.tab === "standings") renderStandings();
-  };
-});
-
-const KEY = "proof-arena-standings-v1";
-function loadStandings() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
-  catch { return {}; }
+/* Canonical JSON identical to Python json.dumps(obj, sort_keys=True),
+   so a proof made here verifies in proof_arena.py and vice versa. */
+function canonical(v) {
+  if (Array.isArray(v)) return "[" + v.map(canonical).join(", ") + "]";
+  if (v && typeof v === "object")
+    return "{" + Object.keys(v).sort()
+      .map(k => JSON.stringify(k) + ": " + canonical(v[k])).join(", ") + "}";
+  return JSON.stringify(v);
 }
+async function proofOf(record) {
+  const body = {a: record.a, b: record.b, moves: record.moves,
+                commits: record.commits, winner: record.winner};
+  return sha(canonical(body));
+}
+function resolveMove(a, b) { return a === b ? "draw" : BEATS[a] === b ? "a" : "b"; }
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+async function copyText(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg); return true; }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.remove();
+    toast(ok ? okMsg : "Copy failed — select the text manually.");
+    return ok;
+  }
+}
+
+/* ---------- storage ---------- */
+const SKEY = "proof-arena-standings-v1";
+const HKEY = "proof-arena-history-v1";
+const DKEY = "proof-arena-difficulty-v1";
+function loadJSON(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }
+  catch { return fallback; }
+}
+function loadStandings() { return loadJSON(SKEY, {}); }
+function loadHistory() { const h = loadJSON(HKEY, []); return Array.isArray(h) ? h : []; }
 function recordMatch(winner) {
   const table = loadStandings();
   for (const name of ["You", "The House"]) {
@@ -211,36 +428,232 @@ function recordMatch(winner) {
   table[winner].won += 1;
   table[winner].points += 3;
   table[winner === "You" ? "The House" : "You"].lost += 1;
-  localStorage.setItem(KEY, JSON.stringify(table));
+  localStorage.setItem(SKEY, JSON.stringify(table));
+}
+function saveHistory(entry) {
+  const h = loadHistory();
+  h.unshift(entry);
+  localStorage.setItem(HKEY, JSON.stringify(h.slice(0, 50)));
+}
+
+/* ---------- stats ---------- */
+function computeStats() {
+  const h = loadHistory();
+  const wins = h.filter(m => m.winner === "You").length;
+  let streakWho = null, streakN = 0;
+  for (const m of h) {
+    if (streakWho === null) { streakWho = m.winner; streakN = 1; }
+    else if (m.winner === streakWho) streakN += 1;
+    else break;
+  }
+  let bestYou = 0, bestHouse = 0, run = 0, runWho = null;
+  for (const m of [...h].reverse()) {
+    run = m.winner === runWho ? run + 1 : 1;
+    runWho = m.winner;
+    if (runWho === "You") bestYou = Math.max(bestYou, run);
+    else bestHouse = Math.max(bestHouse, run);
+  }
+  const rounds = h.reduce((n, m) => n + (m.rounds ? m.rounds.length : 0), 0);
+  return {matches: h.length, wins, losses: h.length - wins,
+          winRate: h.length ? Math.round(100 * wins / h.length) : null,
+          streakWho, streakN, bestYou, bestHouse, rounds};
+}
+function renderStats() {
+  const s = computeStats();
+  $("stats-strip").innerHTML = [
+    [s.matches, "Matches"],
+    [s.winRate === null ? "—" : s.winRate + "%", "Win rate"],
+    [s.streakWho ? (s.streakWho === "You" ? "You ×" : "House ×") + s.streakN : "—", "Streak"],
+    [s.rounds, "Rounds proven"],
+  ].map(([v, k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  $("streak-line").innerHTML = s.matches === 0
+    ? "First match — the House has no read on you yet."
+    : s.streakWho === "You"
+      ? `You are on a <b>${s.streakN}-match streak</b>. Best run: ${s.bestYou}.`
+      : `The House is on a <b>${s.streakN}-match streak</b>. Its best run: ${s.bestHouse}. Break it.`;
+}
+function esc(t) {
+  return String(t).replace(/[&<>"']/g, c =>
+    ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+function historyItem(m, idx) {
+  const won = m.winner === "You";
+  const when = new Date(m.date).toLocaleString(undefined,
+    {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"});
+  const lastProof = m.rounds && m.rounds.length ? m.rounds[m.rounds.length - 1].proof : "";
+  const roundsJson = esc(JSON.stringify(m.rounds, null, 2));
+  return `<li>
+    <div class="top">
+      <span class="res ${won ? "w" : "l"}">${won ? "You won" : "House won"} ${m.score.you}–${m.score.bot}</span>
+      <span class="meta">${esc(m.difficulty)} · ${when}</span>
+    </div>
+    <div class="proofline">final proof ${esc(lastProof)}</div>
+    <details><summary>Round proofs (${m.rounds ? m.rounds.length : 0})</summary>
+      <pre>${roundsJson}</pre></details>
+    <div class="rowbtns">
+      <button class="chip" data-copy-proof="${idx}">Copy proof JSON</button>
+      <button class="chip" data-share-match="${idx}">Share result</button>
+    </div></li>`;
+}
+function shareText(m) {
+  const last = m.rounds && m.rounds.length ? m.rounds[m.rounds.length - 1].proof : "";
+  return `Proof Arena: ${m.winner === "You" ? "I beat" : "the House beat me"} ` +
+    `${m.score.you}–${m.score.bot} on ${m.difficulty} — every move was hash-locked ` +
+    `before reveal. Final proof ${last.slice(0, 16)}… ` +
+    `Verify it yourself: https://agungvg.github.io/proof-arena/`;
+}
+function wireHistoryButtons(box) {
+  box.querySelectorAll("[data-copy-proof]").forEach(btn => {
+    btn.onclick = () => {
+      const m = loadHistory()[Number(btn.dataset.copyProof)];
+      if (m) copyText(JSON.stringify(m.rounds, null, 2), "Proof JSON copied.");
+    };
+  });
+  box.querySelectorAll("[data-share-match]").forEach(btn => {
+    btn.onclick = async () => {
+      const m = loadHistory()[Number(btn.dataset.shareMatch)];
+      if (!m) return;
+      const text = shareText(m);
+      if (navigator.share) {
+        try { await navigator.share({text}); return; } catch { /* fall through */ }
+      }
+      copyText(text, "Result text copied — paste it anywhere.");
+    };
+  });
+}
+const EMPTY_HISTORY = `<div class="empty"><span class="big">No matches yet</span>
+  Finish a best-of-3 and it lands here with its proofs attached.</div>`;
+function renderHistory() {
+  const h = loadHistory();
+  $("history-box").innerHTML = h.length
+    ? `<ul class="hist">${h.map(historyItem).join("")}</ul>` : EMPTY_HISTORY;
+  $("clear-history").hidden = !h.length;
+  wireHistoryButtons($("history-box"));
+}
+function renderRecent() {
+  const h = loadHistory().slice(0, 3);
+  $("recent-box").innerHTML = h.length
+    ? `<ul class="hist">${h.map(historyItem).join("")}</ul>` : EMPTY_HISTORY;
+  wireHistoryButtons($("recent-box"));
 }
 function renderStandings() {
   const table = loadStandings();
   const rows = Object.entries(table)
     .sort((a, b) => b[1].points - a[1].points || a[0].localeCompare(b[0]));
-  $("standings-body").innerHTML = rows.length
-    ? rows.map(([name, s]) =>
-        `<tr><td>${name}</td><td class="num">${s.played}</td><td class="num">${s.won}</td>` +
-        `<td class="num">${s.lost}</td><td class="num"><strong>${s.points}</strong></td></tr>`).join("")
-    : `<tr><td colspan="5" style="color:var(--muted)">No matches yet — play one.</td></tr>`;
+  $("standings-box").innerHTML = rows.length
+    ? `<table><thead><tr><th>Player</th><th class="num">Matches</th><th class="num">Won</th>
+       <th class="num">Lost</th><th class="num">Points</th></tr></thead><tbody>` +
+      rows.map(([name, s]) =>
+        `<tr><td>${esc(name)}</td><td class="num">${s.played}</td><td class="num">${s.won}</td>` +
+        `<td class="num">${s.lost}</td><td class="num"><strong>${s.points}</strong></td></tr>`).join("") +
+      `</tbody></table>`
+    : EMPTY_HISTORY;
+  const h = loadHistory();
+  const byDiff = ["casual", "sharp", "ruthless"].map(d => {
+    const ms = h.filter(m => m.difficulty === d);
+    const w = ms.filter(m => m.winner === "You").length;
+    return {d, played: ms.length, won: w, lost: ms.length - w};
+  });
+  $("difficulty-box").innerHTML = h.length
+    ? `<table><thead><tr><th>Difficulty</th><th class="num">Matches</th>
+       <th class="num">You won</th><th class="num">House won</th></tr></thead><tbody>` +
+      byDiff.map(r => `<tr><td style="text-transform:capitalize">${r.d}</td>` +
+        `<td class="num">${r.played}</td><td class="num">${r.won}</td>` +
+        `<td class="num">${r.lost}</td></tr>`).join("") + `</tbody></table>`
+    : `<div class="empty"><span class="big">Nothing to break down yet</span>
+       Play at each difficulty and your record against the House shows up here.</div>`;
 }
-$("reset-standings").onclick = () => { localStorage.removeItem(KEY); renderStandings(); };
+$("reset-standings").onclick = () => { localStorage.removeItem(SKEY); renderStandings(); toast("Standings reset."); };
+$("clear-history").onclick = () => {
+  localStorage.removeItem(HKEY);
+  renderHistory(); renderRecent(); renderStats(); renderStandings();
+  toast("History cleared.");
+};
 
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    document.querySelectorAll("section").forEach(s => s.classList.remove("on"));
+    $("tab-" + btn.dataset.tab).classList.add("on");
+    if (btn.dataset.tab === "standings") renderStandings();
+    if (btn.dataset.tab === "history") renderHistory();
+    window.scrollTo({top: 0});
+  };
+});
+
+/* ---------- house brain ---------- */
+let difficulty = loadJSON(DKEY, "casual");
+if (!DIFF_RATE.hasOwnProperty(difficulty)) difficulty = "casual";
+function pastYourMoves() {
+  const moves = [];
+  for (const m of [...loadHistory()].reverse())
+    for (const r of (m.rounds || [])) if (r.moves && r.moves.you) moves.push(r.moves.you);
+  for (const r of matchRounds) moves.push(r.moves.you);
+  return moves;
+}
+function housePick() {
+  const rate = DIFF_RATE[difficulty];
+  const past = pastYourMoves();
+  if (rate > 0 && past.length >= 2 && Math.random() < rate) {
+    const counts = {strike: 0, guard: 0, surge: 0};
+    past.forEach(m => counts[m] += 1);
+    const predicted = MOVES.reduce((best, m) => counts[m] > counts[best] ? m : best, MOVES[0]);
+    return COUNTER[predicted];
+  }
+  return MOVES[Math.floor(Math.random() * 3)];
+}
+function paintDifficulty() {
+  document.querySelectorAll(".diff button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.diff === difficulty)));
+}
+document.querySelectorAll(".diff button").forEach(btn => {
+  btn.onclick = () => {
+    if (btn.dataset.diff === difficulty) return;
+    difficulty = btn.dataset.diff;
+    localStorage.setItem(DKEY, JSON.stringify(difficulty));
+    paintDifficulty();
+    toast(`Difficulty: ${difficulty}. New House commitment locked.`);
+    startRound(); /* fresh commitment under the new difficulty */
+  };
+});
+
+/* ---------- game ---------- */
 let score = {you: 0, bot: 0}, round = 1, botMove = null, botSalt = null,
-    botCommit = null, yourMove = null, yourSalt = null, yourCommit = null;
+    botCommit = null, yourMove = null, yourSalt = null, yourCommit = null,
+    matchRounds = [], lastRecord = null, lastMatch = null;
 
+function paintScore(bumpWho) {
+  $("pts-you").textContent = score.you;
+  $("pts-bot").textContent = score.bot;
+  [["pips-you", score.you], ["pips-bot", score.bot]].forEach(([id, n]) => {
+    [...$(id).children].forEach((pip, i) => pip.classList.toggle("on", i < n));
+  });
+  if (bumpWho) {
+    const el = $(bumpWho === "you" ? "pts-you" : "pts-bot");
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+  }
+}
 async function startRound() {
   yourMove = null;
-  botMove = MOVES[Math.floor(Math.random() * 3)];
+  botMove = housePick();
   botSalt = salt();
   botCommit = await sha(botMove + ":" + botSalt);
   $("commit-box").innerHTML =
-    `House commitment, locked before your move:<br><b>${botCommit}</b>`;
+    `<div class="row"><span class="lbl">House commitment — locked before your move</span>` +
+    `<b>${botCommit}</b></div>`;
   $("round-label").textContent = "Round " + round;
   $("result").textContent = "";
   $("log").textContent = "";
+  $("faceoff").classList.remove("show");
+  $("round-actions").classList.remove("show");
   $("reveal").disabled = true;
+  $("reveal").hidden = false;
   $("next").hidden = true;
-  document.querySelectorAll(".moves button").forEach(b => b.disabled = false);
+  document.querySelectorAll(".moves button").forEach(b => {
+    b.disabled = false; b.classList.remove("picked");
+  });
 }
 
 const movesBox = $("moves");
@@ -248,13 +661,18 @@ MOVES.forEach(move => {
   const btn = document.createElement("button");
   btn.innerHTML = `<span class="glyph">${GLYPH[move]}</span>${move}` +
     `<small>beats ${BEATS[move]}</small>`;
+  btn.setAttribute("aria-label", `Play ${move}, beats ${BEATS[move]}`);
   btn.onclick = async () => {
     yourMove = move;
     yourSalt = salt();
     yourCommit = await sha(move + ":" + yourSalt);
-    document.querySelectorAll(".moves button").forEach(b => b.disabled = true);
+    document.querySelectorAll(".moves button").forEach(b => {
+      b.disabled = true;
+      b.classList.toggle("picked", b === btn);
+    });
     $("commit-box").innerHTML =
-      `House commitment:<br><b>${botCommit}</b><br><br>Your commitment:<br><b>${yourCommit}</b>`;
+      `<div class="row"><span class="lbl">House commitment</span><b>${botCommit}</b></div>` +
+      `<div class="row"><span class="lbl">Your commitment</span><b>${yourCommit}</b></div>`;
     $("reveal").disabled = false;
   };
   movesBox.appendChild(btn);
@@ -264,17 +682,27 @@ $("reveal").onclick = async () => {
   $("reveal").disabled = true;
   const checkBot = await sha(botMove + ":" + botSalt);
   const checkYou = await sha(yourMove + ":" + yourSalt);
-  const winner = yourMove === botMove ? "draw"
-    : BEATS[yourMove] === botMove ? "you" : "bot";
+  const winner = resolveMove(yourMove, botMove) === "draw" ? "draw"
+    : resolveMove(yourMove, botMove) === "a" ? "you" : "bot";
   if (winner === "you") score.you += 1;
   if (winner === "bot") score.bot += 1;
-  $("pts-you").textContent = score.you;
-  $("pts-bot").textContent = score.bot;
+  paintScore(winner === "draw" ? null : winner);
   const record = {a: "you", b: "house",
     moves: {you: yourMove, house: botMove},
     commits: {you: yourCommit, house: botCommit},
     winner: winner === "draw" ? "draw" : winner === "you" ? "a" : "b"};
-  const proof = await sha(JSON.stringify(record));
+  record.proof = await proofOf(record);
+  record.salts = {you: yourSalt, house: botSalt};
+  lastRecord = record;
+  matchRounds.push(record);
+
+  $("fo-you-g").textContent = GLYPH[yourMove];
+  $("fo-you-m").textContent = yourMove;
+  $("fo-bot-g").textContent = GLYPH[botMove];
+  $("fo-bot-m").textContent = botMove;
+  const fo = $("faceoff");
+  fo.classList.remove("show"); void fo.offsetWidth; fo.classList.add("show");
+
   $("result").innerHTML = winner === "draw"
     ? `Both played <strong>${yourMove}</strong> — draw, replay the round.`
     : winner === "you"
@@ -285,12 +713,24 @@ $("reveal").onclick = async () => {
     `        hash matches commitment: ${checkYou === yourCommit}\n` +
     `reveal  house: ${botMove}  salt ${botSalt}\n` +
     `        hash matches commitment: ${checkBot === botCommit}\n` +
-    `round proof: ${proof}`;
+    `round proof: ${record.proof}`;
+  $("round-actions").classList.add("show");
+  $("reveal").hidden = true;
+
+  if (window.innerWidth <= 640) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("result").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
+  }
   const champion = score.you >= 2 ? "You" : score.bot >= 2 ? "The House" : null;
   if (champion) {
     recordMatch(champion);
-    $("result").innerHTML += `<br><strong>${champion} win${champion === "You" ? "" : "s"} the match ${score.you}–${score.bot}.</strong>`;
+    lastMatch = {date: new Date().toISOString(), winner: champion,
+      score: {...score}, difficulty, rounds: matchRounds};
+    saveHistory(lastMatch);
+    $("result").innerHTML +=
+      `<br><strong>${champion} win${champion === "You" ? "" : "s"} the match ${score.you}–${score.bot}.</strong>`;
     $("rematch").hidden = false;
+    renderStats(); renderRecent();
   } else {
     if (winner !== "draw") round += 1;
     $("next").hidden = false;
@@ -298,13 +738,25 @@ $("reveal").onclick = async () => {
 };
 $("next").onclick = startRound;
 $("rematch").onclick = () => {
-  score = {you: 0, bot: 0}; round = 1;
-  $("pts-you").textContent = "0"; $("pts-bot").textContent = "0";
+  score = {you: 0, bot: 0}; round = 1; matchRounds = []; lastMatch = null;
+  paintScore(null);
   $("rematch").hidden = true;
   startRound();
 };
-startRound();
+$("copy-proof").onclick = () => {
+  if (lastRecord) copyText(JSON.stringify(lastRecord, null, 2), "Proof JSON copied.");
+};
+$("share-result").onclick = async () => {
+  const m = lastMatch || {winner: score.you > score.bot ? "You" : "The House",
+    score: {...score}, difficulty, rounds: matchRounds};
+  const text = shareText(m);
+  if (navigator.share) {
+    try { await navigator.share({text}); return; } catch { /* fall through */ }
+  }
+  copyText(text, "Result text copied — paste it anywhere.");
+};
 
+/* ---------- verify ---------- */
 $("v-check").onclick = async () => {
   const move = $("v-move").value.trim().toLowerCase();
   const s = $("v-salt").value.trim();
@@ -324,6 +776,50 @@ $("v-check").onclick = async () => {
   verdict.className = "verdict " + (ok ? "ok" : "bad");
   $("v-log").textContent = `SHA-256("${move}:${s}") =\n${recomputed}`;
 };
+$("v-json-check").onclick = async () => {
+  const verdict = $("v-json-verdict"), log = $("v-json-log");
+  let rec;
+  try { rec = JSON.parse($("v-json").value); }
+  catch { verdict.textContent = "INVALID — that is not JSON."; verdict.className = "verdict bad"; log.textContent = ""; return; }
+  if (Array.isArray(rec)) rec = rec[rec.length - 1]; /* accept a rounds array */
+  const lines = [];
+  let ok = true;
+  try {
+    const expectedWinner = resolveMove(rec.moves[rec.a], rec.moves[rec.b]);
+    const winnerOk = expectedWinner === rec.winner;
+    lines.push(`winner recomputed: ${expectedWinner} (record says ${rec.winner}) — ${winnerOk ? "match" : "MISMATCH"}`);
+    ok = ok && winnerOk;
+    const proof = await proofOf(rec);
+    const proofOk = proof === rec.proof;
+    lines.push(`proof recomputed: ${proof}\nproof matches record: ${proofOk}`);
+    ok = ok && proofOk;
+    if (rec.salts) {
+      for (const p of [rec.a, rec.b]) {
+        const c = await sha(rec.moves[p] + ":" + rec.salts[p]);
+        const cOk = c === rec.commits[p];
+        lines.push(`commitment ${p}: ${cOk ? "reveal matches" : "MISMATCH"}`);
+        ok = ok && cOk;
+      }
+    } else {
+      lines.push("no salts in record — commitments not rechecked");
+    }
+  } catch {
+    ok = false;
+    lines.push("record is missing required fields (a, b, moves, commits, winner, proof)");
+  }
+  verdict.textContent = ok
+    ? "VALID — winner, commitments, and proof all recompute."
+    : "INVALID — this proof does not recompute. Something was changed.";
+  verdict.className = "verdict " + (ok ? "ok" : "bad");
+  log.textContent = lines.join("\n");
+};
+
+/* ---------- boot ---------- */
+paintDifficulty();
+paintScore(null);
+renderStats();
+renderRecent();
+startRound();
 </script>
 </body>
 </html>

@@ -6,7 +6,9 @@
 3. Reveal: both moves, both salts, both hash checks pass, round proof shown.
 4. Copy the House move + salt + commitment into the Verify tab → VALID.
    Change one character of the salt → INVALID.
-5. Finish the best-of-3, show Standings updating.
+5. Finish the best-of-3: copy the proof JSON, share the result text, then
+   show History (match + round proofs) and Standings/streaks updating.
+   Switch to Sharp/Ruthless and note the House still commits first.
 6. Terminal: `python3 proof_arena.py` (same loop, scripted match) and
-   `python3 -m pytest -q` (11 tests, incl. cheating-reveal rejection).
+   `python3 -m pytest -q` (14 tests, incl. cheating-reveal rejection).
 7. Close honestly: NFT rewards + Parano1d settlement are roadmap, not live.

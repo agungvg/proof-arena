@@ -110,3 +110,49 @@ def test_cli_verify_commitment(capsys):
     assert main(["verify", "--commitment", "surge", "pepper", c]) == 0
     assert "VALID" in capsys.readouterr().out
     assert main(["verify", "--commitment", "guard", "pepper", c]) == 1
+
+
+def test_house_move_difficulty():
+    import random
+    from proof_arena import house_move, predicted_move
+    assert predicted_move([]) is None
+    assert predicted_move(["strike", "guard", "strike"]) == "strike"
+    # Ruthless with a rigged rng (random() -> 0.0 < 0.85) counters the habit.
+    class Rigged:
+        def random(self): return 0.0
+        def choice(self, seq): return seq[0]
+    assert house_move(["strike", "strike", "guard"], "ruthless", Rigged()) == "guard"
+    # Casual never counters on purpose; too little history also plays random.
+    assert house_move(["strike"] * 9, "casual", Rigged()) == "strike"  # choice[0]
+    assert house_move(["strike"], "ruthless", Rigged()) == "strike"
+    rng = random.Random(7)
+    assert all(house_move(["guard", "guard"], "sharp", rng) in
+               ("strike", "guard", "surge") for _ in range(50))
+    with pytest.raises(ValueError):
+        house_move([], "impossible")
+
+
+def test_streaks():
+    from proof_arena import streaks
+    assert streaks([]) == {"current": None, "current_len": 0,
+                           "best": {"a": 0, "b": 0}}
+    s = streaks(["a", "a", "b", "a", "a", "a"])
+    assert s["current"] == "a" and s["current_len"] == 3
+    assert s["best"] == {"a": 3, "b": 1}
+    s = streaks(["b", "b", "a"])
+    assert s["current"] == "a" and s["current_len"] == 1 and s["best"]["b"] == 2
+
+
+def test_proof_canonical_form_matches_browser():
+    # The browser builds this exact string (sorted keys, ", " / ": "
+    # separators) before hashing; pin it so web and Python proofs agree.
+    import hashlib
+    record = {"a": "you", "b": "house",
+              "moves": {"you": "strike", "house": "surge"},
+              "commits": {"you": "aa" * 32, "house": "bb" * 32},
+              "winner": "a"}
+    canonical = ('{"a": "you", "b": "house", "commits": {"house": "'
+                 + "bb" * 32 + '", "you": "' + "aa" * 32 + '"}, '
+                 '"moves": {"house": "surge", "you": "strike"}, "winner": "a"}')
+    from proof_arena import proof_hash
+    assert proof_hash(record) == hashlib.sha256(canonical.encode()).hexdigest()
