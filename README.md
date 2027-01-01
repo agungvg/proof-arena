@@ -21,6 +21,8 @@ by a red proof keystone, the hash that holds the arena honest —
 
 ## What's live
 
+- **Live chain strip** — Parano1d tip height, wallets and NOID price from the public Noidium API (read-only, labelled).
+
 - **Best-of-3 duels** in the browser: the House commitment hash is on screen
   before you move; reveal shows both moves, both salts, hash checks, and the
   round proof. Three difficulties (Casual / Sharp / Ruthless) change how the
