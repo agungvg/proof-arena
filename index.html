@@ -528,7 +528,7 @@ function computeStats() {
     if (runWho === "You") bestYou = Math.max(bestYou, run);
     else bestHouse = Math.max(bestHouse, run);
   }
-  const rounds = h.reduce((n, m) => n + (m.rounds ? m.rounds.length : 0), 0);
+  const rounds = h.reduce((n, m) => n + (m.rounds ? m.rounds.length : 0), 0) + (typeof matchRounds!=="undefined"?matchRounds.length:0);
   return {matches: h.length, wins, losses: h.length - wins,
           winRate: h.length ? Math.round(100 * wins / h.length) : null,
           streakWho, streakN, bestYou, bestHouse, rounds};
@@ -789,6 +789,7 @@ $("reveal").onclick = async () => {
     `reveal  house: ${botMove}  salt ${botSalt}\n` +
     `        hash matches commitment: ${checkBot === botCommit}\n` +
     `round proof: ${record.proof}`;
+  renderStats();
   $("round-actions").classList.add("show");
   $("reveal").hidden = true;
 
@@ -895,6 +896,13 @@ paintScore(null);
 renderStats();
 renderRecent();
 startRound();
+document.addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const idx=["1","2","3"].indexOf(e.key);
+  if(idx>=0){const b=document.querySelectorAll(".moves button")[idx]; if(b&&!b.disabled)b.click();}
+  if(e.key==="Enter"){const r=$("reveal"); if(r&&!r.hidden&&!r.disabled)r.click();
+    else{const n=$("next"); if(n&&!n.hidden)n.click();}}
+});
 </script>
 </body>
 </html>

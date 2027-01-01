@@ -156,3 +156,12 @@ def test_proof_canonical_form_matches_browser():
                  '"moves": {"house": "surge", "you": "strike"}, "winner": "a"}')
     from proof_arena import proof_hash
     assert proof_hash(record) == hashlib.sha256(canonical.encode()).hexdigest()
+
+def test_audit_match_valid_and_tampered():
+    from proof_arena import audit_match, demo
+    rec = demo()
+    rounds = rec["match"]["rounds"]
+    a = audit_match(rounds)
+    assert a["valid"] and a["rounds"] == len(rounds)
+    bad = [dict(r) for r in rounds]; bad[0] = dict(bad[0], winner="a" if bad[0].get("winner")!="a" else "b")
+    assert not audit_match(bad)["valid"]

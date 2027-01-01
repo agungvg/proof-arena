@@ -222,6 +222,17 @@ class Season:
         return sorted(rows, key=lambda r: (-r["points"], -r["won"], r["player"]))
 
 
+def audit_match(rounds: list[dict]) -> dict:
+    """Audit a whole match: every round proof verifies, champion consistent."""
+    bad = [i for i, r in enumerate(rounds) if not verify_proof(r)]
+    wins = {"a": 0, "b": 0}
+    for r in rounds:
+        if r.get("winner") in wins:
+            wins[r["winner"]] += 1
+    champion = "a" if wins["a"] >= 2 else "b" if wins["b"] >= 2 else None
+    return {"valid": not bad, "rounds": len(rounds), "bad_rounds": bad,
+            "wins": wins, "champion": champion}
+
 def demo() -> dict:
     match = Match("alice", "bob", best_of=3)
     match.play_round("strike", "surge")

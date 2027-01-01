@@ -74,3 +74,7 @@ logic for the Jan 1–14 hackathon window.
 **Not live yet** (roadmap, not features): NFT rewards for champions,
 Parano1d on-chain settlement of match proofs, and shared on-chain season
 standings. The House opponent and local standings are browser-local today.
+
+## Demo
+
+Silent 70s walkthrough: [docs/demo.mp4](docs/demo.mp4)
