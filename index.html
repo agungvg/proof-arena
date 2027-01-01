@@ -1,13 +1,329 @@
-<!doctype html><meta charset="utf-8"><title>Proof Arena</title>
-<body style="font-family:system-ui;background:#16081c;color:#ffe9c4;text-align:center;padding:40px">
-<h1>PROOF ARENA</h1><p>Commit-reveal duels on Parano1d. Pick a move:</p>
-<div id="b"></div><pre id="out"></pre>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof Arena — duels nobody can rig</title>
+<meta name="description" content="Commit-reveal duels for Parano1d BEYONDQUANTUM. Both moves are hashed before either is revealed, so every result carries a proof anyone can recompute.">
+<style>
+:root{
+  --ink:#14100c; --panel:#1e1811; --panel2:#262017; --line:#3d3222;
+  --bone:#f2e7d3; --muted:#b8a888; --amber:#e8a33d; --red:#c8432b;
+  --green:#7fae5a; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--bone);
+  font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:3px double var(--line);padding:26px 0 18px;text-align:center}
+.kicker{letter-spacing:.32em;font-size:11px;color:var(--amber);text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:clamp(38px,9vw,64px);letter-spacing:.04em;
+  font-family:Georgia,"Times New Roman",serif;font-weight:700}
+h1 .thin{color:var(--amber)}
+.tag{color:var(--muted);max-width:560px;margin:0 auto}
+nav{display:flex;gap:6px;justify-content:center;margin:20px 0 14px;flex-wrap:wrap}
+nav button{background:transparent;color:var(--muted);border:1px solid var(--line);
+  padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:700}
+section{display:none}
+section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:12px 0}
+.score{display:flex;justify-content:space-between;align-items:center;text-align:center}
+.score .who{flex:1}
+.score .name{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.score .pts{font-size:44px;font-family:Georgia,serif;line-height:1.1}
+.score .mid{color:var(--amber);font-size:13px;letter-spacing:.2em}
+.commit{font-family:var(--mono);font-size:12px;word-break:break-all;color:var(--muted);
+  background:#120e09;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}
+.commit b{color:var(--amber);font-weight:600}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.moves button{background:var(--panel2);color:var(--bone);border:1px solid var(--line);
+  border-radius:10px;padding:16px 6px;cursor:pointer;font-size:16px}
+.moves button:hover:not(:disabled){border-color:var(--amber)}
+.moves button:disabled{opacity:.45;cursor:default}
+.moves .glyph{display:block;font-size:26px;margin-bottom:4px}
+.moves small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.cta{width:100%;background:var(--red);color:#fff;border:0;border-radius:10px;
+  padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+.cta:disabled{background:#4a3a2c;color:var(--muted);cursor:default}
+.ghost{width:100%;background:transparent;color:var(--bone);border:1px solid var(--line);
+  border-radius:10px;padding:12px;font-size:15px;cursor:pointer;margin-top:10px}
+.result{text-align:center;font-size:19px;margin:14px 0 4px;min-height:28px}
+.result .win{color:var(--green);font-weight:700}
+.result .lose{color:var(--red);font-weight:700}
+.log{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+td.num,th.num{text-align:right}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input,textarea{width:100%;background:#120e09;color:var(--bone);border:1px solid var(--line);
+  border-radius:8px;padding:11px;font-family:var(--mono);font-size:13px}
+.verdict{font-weight:700;margin-top:12px;min-height:24px}
+.verdict.ok{color:var(--green)} .verdict.bad{color:var(--red)}
+ol.steps{padding-left:22px} ol.steps li{margin:10px 0}
+code{font-family:var(--mono);font-size:.92em;background:#120e09;padding:1px 6px;border-radius:5px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);
+  margin-top:28px;padding-top:16px;text-align:center}
+footer a{color:var(--amber)}
+@media (max-width:520px){.score .pts{font-size:34px}.moves button{padding:12px 2px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Parano1d BEYONDQUANTUM · Gaming &amp; NFTs</div>
+  <h1>PROOF <span class="thin">ARENA</span></h1>
+  <p class="tag">Duels nobody can rig. Both moves are hashed and locked
+  <em>before</em> either is revealed — then anyone can recompute the result.</p>
+</header>
+
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="play">Play</button>
+  <button role="tab" aria-selected="false" data-tab="verify">Verify a proof</button>
+  <button role="tab" aria-selected="false" data-tab="standings">Standings</button>
+  <button role="tab" aria-selected="false" data-tab="guide">How it works</button>
+</nav>
+
+<section id="tab-play" class="on">
+  <div class="card">
+    <div class="score">
+      <div class="who"><div class="name">You</div><div class="pts" id="pts-you">0</div></div>
+      <div class="mid">BEST OF 3<br><span id="round-label">Round 1</span></div>
+      <div class="who"><div class="name">The House</div><div class="pts" id="pts-bot">0</div></div>
+    </div>
+    <div class="commit" id="commit-box">The House is locking its move…</div>
+    <div class="moves" id="moves"></div>
+    <button class="cta" id="reveal" disabled>Reveal both moves</button>
+    <div class="result" id="result"></div>
+    <div class="log" id="log"></div>
+    <button class="ghost" id="next" hidden>Next round</button>
+    <button class="ghost" id="rematch" hidden>Rematch</button>
+  </div>
+  <p style="color:var(--muted);font-size:14px">Strike beats Surge · Surge beats Guard ·
+  Guard beats Strike. Draws replay. The hash above is published before you move —
+  the House cannot change its pick after seeing yours, and the reveal proves it.</p>
+</section>
+
+<section id="tab-verify">
+  <div class="card">
+    <p style="margin-top:0">Paste a revealed move, its salt, and the commitment that was
+    published before the reveal. This page recomputes
+    <code>SHA-256(move:salt)</code> in your browser — no server involved.</p>
+    <label for="v-move">Move</label>
+    <input id="v-move" placeholder="strike / guard / surge" autocomplete="off">
+    <label for="v-salt">Salt</label>
+    <input id="v-salt" placeholder="the salt shown at reveal" autocomplete="off">
+    <label for="v-commit">Commitment (64 hex chars)</label>
+    <textarea id="v-commit" rows="2" placeholder="published before the reveal"></textarea>
+    <button class="cta" id="v-check" style="margin-top:14px">Recompute</button>
+    <div class="verdict" id="v-verdict"></div>
+    <div class="log" id="v-log"></div>
+  </div>
+</section>
+
+<section id="tab-standings">
+  <div class="card">
+    <table>
+      <thead><tr><th>Player</th><th class="num">Matches</th><th class="num">Won</th>
+      <th class="num">Lost</th><th class="num">Points</th></tr></thead>
+      <tbody id="standings-body"></tbody>
+    </table>
+    <p style="color:var(--muted);font-size:14px">Stored in this browser only
+    (localStorage). 3 points per match win. On-chain season standings are on the roadmap below.</p>
+    <button class="ghost" id="reset-standings">Reset local standings</button>
+  </div>
+</section>
+
+<section id="tab-guide">
+  <div class="card">
+    <h2 style="margin-top:0">How a duel stays honest</h2>
+    <ol class="steps">
+      <li><strong>Commit.</strong> Each side picks a move in secret, adds a random
+      salt, and publishes only <code>SHA-256(move:salt)</code>. The hash reveals
+      nothing about the move, but it locks it in.</li>
+      <li><strong>Play.</strong> You pick your move after the House commitment is
+      already on screen. Neither side can react to the other's pick.</li>
+      <li><strong>Reveal.</strong> Both moves and salts are shown. Recompute the
+      hash — if it matches the commitment, the move was never changed.</li>
+      <li><strong>Proof.</strong> The round record (players, moves, commitments,
+      winner) is hashed into one proof value. Change any field and the proof
+      stops matching. Try it in the Verify tab.</li>
+      <li><strong>Match.</strong> First to 2 round wins takes the best-of-3.
+      Draws replay and score nothing.</li>
+    </ol>
+    <h2>Run it yourself</h2>
+    <p><code>python3 proof_arena.py</code> plays a scripted match and prints every
+    commitment and proof. <code>python3 -m pytest -q</code> runs the test suite,
+    including the cheating-reveal and tampered-proof cases.</p>
+    <h2>Honest roadmap</h2>
+    <p>Live today: commit-reveal duels, proof verification, local standings —
+    all in this page and the Python core. <strong>Not live yet:</strong> NFT
+    rewards, Parano1d settlement, and on-chain season standings. Those are the
+    Jan 1–14 build targets, not features you can use today. The first prototype
+    was built in December 2026; this version is the January build.</p>
+  </div>
+</section>
+
+<footer>
+  Proof Arena · <a href="https://github.com/agungvg/proof-arena">source on GitHub</a> ·
+  built for Parano1d BEYONDQUANTUM
+</footer>
+</div>
+
 <script>
-const moves=["strike","guard","surge"],beats={strike:"surge",surge:"guard",guard:"strike"};
-async function sha(s){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-moves.forEach(m=>{const btn=document.createElement("button");btn.textContent=m;btn.style="margin:6px;padding:12px 20px;font-size:18px";
-btn.onclick=async()=>{const bot=moves[Math.floor(Math.random()*3)],salt=Math.random().toString(36).slice(2);
-const c=await sha(bot+":"+salt);const win=m===bot?"draw":beats[m]===bot?"you win":"bot wins";
-document.getElementById("out").textContent=`bot commitment ${c}\nyou ${m} vs bot ${bot} -> ${win}\nsalt ${salt}`};
-document.getElementById("b").appendChild(btn)});
-</script></body>
+"use strict";
+const MOVES = ["strike", "guard", "surge"];
+const BEATS = {strike: "surge", surge: "guard", guard: "strike"};
+const GLYPH = {strike: "⚔", guard: "⛨", surge: "⚡"};
+const $ = id => document.getElementById(id);
+
+async function sha(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function salt() {
+  return [...crypto.getRandomValues(new Uint8Array(8))]
+    .map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    document.querySelectorAll("section").forEach(s => s.classList.remove("on"));
+    $("tab-" + btn.dataset.tab).classList.add("on");
+    if (btn.dataset.tab === "standings") renderStandings();
+  };
+});
+
+const KEY = "proof-arena-standings-v1";
+function loadStandings() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+  catch { return {}; }
+}
+function recordMatch(winner) {
+  const table = loadStandings();
+  for (const name of ["You", "The House"]) {
+    table[name] = table[name] || {played: 0, won: 0, lost: 0, points: 0};
+    table[name].played += 1;
+  }
+  table[winner].won += 1;
+  table[winner].points += 3;
+  table[winner === "You" ? "The House" : "You"].lost += 1;
+  localStorage.setItem(KEY, JSON.stringify(table));
+}
+function renderStandings() {
+  const table = loadStandings();
+  const rows = Object.entries(table)
+    .sort((a, b) => b[1].points - a[1].points || a[0].localeCompare(b[0]));
+  $("standings-body").innerHTML = rows.length
+    ? rows.map(([name, s]) =>
+        `<tr><td>${name}</td><td class="num">${s.played}</td><td class="num">${s.won}</td>` +
+        `<td class="num">${s.lost}</td><td class="num"><strong>${s.points}</strong></td></tr>`).join("")
+    : `<tr><td colspan="5" style="color:var(--muted)">No matches yet — play one.</td></tr>`;
+}
+$("reset-standings").onclick = () => { localStorage.removeItem(KEY); renderStandings(); };
+
+let score = {you: 0, bot: 0}, round = 1, botMove = null, botSalt = null,
+    botCommit = null, yourMove = null, yourSalt = null, yourCommit = null;
+
+async function startRound() {
+  yourMove = null;
+  botMove = MOVES[Math.floor(Math.random() * 3)];
+  botSalt = salt();
+  botCommit = await sha(botMove + ":" + botSalt);
+  $("commit-box").innerHTML =
+    `House commitment, locked before your move:<br><b>${botCommit}</b>`;
+  $("round-label").textContent = "Round " + round;
+  $("result").textContent = "";
+  $("log").textContent = "";
+  $("reveal").disabled = true;
+  $("next").hidden = true;
+  document.querySelectorAll(".moves button").forEach(b => b.disabled = false);
+}
+
+const movesBox = $("moves");
+MOVES.forEach(move => {
+  const btn = document.createElement("button");
+  btn.innerHTML = `<span class="glyph">${GLYPH[move]}</span>${move}` +
+    `<small>beats ${BEATS[move]}</small>`;
+  btn.onclick = async () => {
+    yourMove = move;
+    yourSalt = salt();
+    yourCommit = await sha(move + ":" + yourSalt);
+    document.querySelectorAll(".moves button").forEach(b => b.disabled = true);
+    $("commit-box").innerHTML =
+      `House commitment:<br><b>${botCommit}</b><br><br>Your commitment:<br><b>${yourCommit}</b>`;
+    $("reveal").disabled = false;
+  };
+  movesBox.appendChild(btn);
+});
+
+$("reveal").onclick = async () => {
+  $("reveal").disabled = true;
+  const checkBot = await sha(botMove + ":" + botSalt);
+  const checkYou = await sha(yourMove + ":" + yourSalt);
+  const winner = yourMove === botMove ? "draw"
+    : BEATS[yourMove] === botMove ? "you" : "bot";
+  if (winner === "you") score.you += 1;
+  if (winner === "bot") score.bot += 1;
+  $("pts-you").textContent = score.you;
+  $("pts-bot").textContent = score.bot;
+  const record = {a: "you", b: "house",
+    moves: {you: yourMove, house: botMove},
+    commits: {you: yourCommit, house: botCommit},
+    winner: winner === "draw" ? "draw" : winner === "you" ? "a" : "b"};
+  const proof = await sha(JSON.stringify(record));
+  $("result").innerHTML = winner === "draw"
+    ? `Both played <strong>${yourMove}</strong> — draw, replay the round.`
+    : winner === "you"
+      ? `<span class="win">You take the round.</span> ${yourMove} beats ${botMove}.`
+      : `<span class="lose">House takes the round.</span> ${botMove} beats ${yourMove}.`;
+  $("log").textContent =
+    `reveal  you: ${yourMove}  salt ${yourSalt}\n` +
+    `        hash matches commitment: ${checkYou === yourCommit}\n` +
+    `reveal  house: ${botMove}  salt ${botSalt}\n` +
+    `        hash matches commitment: ${checkBot === botCommit}\n` +
+    `round proof: ${proof}`;
+  const champion = score.you >= 2 ? "You" : score.bot >= 2 ? "The House" : null;
+  if (champion) {
+    recordMatch(champion);
+    $("result").innerHTML += `<br><strong>${champion} win${champion === "You" ? "" : "s"} the match ${score.you}–${score.bot}.</strong>`;
+    $("rematch").hidden = false;
+  } else {
+    if (winner !== "draw") round += 1;
+    $("next").hidden = false;
+  }
+};
+$("next").onclick = startRound;
+$("rematch").onclick = () => {
+  score = {you: 0, bot: 0}; round = 1;
+  $("pts-you").textContent = "0"; $("pts-bot").textContent = "0";
+  $("rematch").hidden = true;
+  startRound();
+};
+startRound();
+
+$("v-check").onclick = async () => {
+  const move = $("v-move").value.trim().toLowerCase();
+  const s = $("v-salt").value.trim();
+  const commitment = $("v-commit").value.trim().toLowerCase();
+  const verdict = $("v-verdict");
+  if (!MOVES.includes(move) || !s || !/^[0-9a-f]{64}$/.test(commitment)) {
+    verdict.textContent = "Fill a valid move, a salt, and a 64-char hex commitment.";
+    verdict.className = "verdict bad";
+    $("v-log").textContent = "";
+    return;
+  }
+  const recomputed = await sha(move + ":" + s);
+  const ok = recomputed === commitment;
+  verdict.textContent = ok
+    ? "VALID — this reveal matches the commitment. The move was locked in."
+    : "INVALID — this reveal does not match the commitment.";
+  verdict.className = "verdict " + (ok ? "ok" : "bad");
+  $("v-log").textContent = `SHA-256("${move}:${s}") =\n${recomputed}`;
+};
+</script>
+</body>
+</html>

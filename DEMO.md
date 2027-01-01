@@ -1,4 +1,12 @@
-# Demo (60s)
-1. Open index.html, pick a move, opponent move is committed by hash.
-2. Reveal both moves, winner + proof hash shown.
-3. Run python3 proof_arena.py for the same loop in CLI.
+# Demo script (under 3 minutes)
+
+1. Open https://agungvg.github.io/proof-arena/ — point at the House
+   commitment hash already locked on screen before any move is picked.
+2. Pick a move: your commitment appears next to the House's.
+3. Reveal: both moves, both salts, both hash checks pass, round proof shown.
+4. Copy the House move + salt + commitment into the Verify tab → VALID.
+   Change one character of the salt → INVALID.
+5. Finish the best-of-3, show Standings updating.
+6. Terminal: `python3 proof_arena.py` (same loop, scripted match) and
+   `python3 -m pytest -q` (11 tests, incl. cheating-reveal rejection).
+7. Close honestly: NFT rewards + Parano1d settlement are roadmap, not live.
