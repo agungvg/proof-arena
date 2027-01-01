@@ -1,15 +1,15 @@
 # Demo script (under 3 minutes)
 
-1. Open https://agungvg.github.io/proof-arena/ — point at the House
-   commitment hash already locked on screen before any move is picked.
+1. Open https://agungvg.github.io/proof-arena/ — game-first hero: Proof Arena Kart
+   cover, big Play button, NFT collection, live chain chip. Nav: Play / NFT / Duel / Verify / Guide.
 2. Pick a move: your commitment appears next to the House's.
 3. Reveal: both moves, both salts, both hash checks pass, round proof shown.
 4. Copy the House move + salt + commitment into the Verify tab → VALID.
    Change one character of the salt → INVALID.
 5. Finish the best-of-3: copy the proof JSON, share the result text, then
-   show History (match + round proofs) and Standings/streaks updating.
+   show match history + standings updating in the Duel tab sidebar.
    Switch to Sharp/Ruthless and note the House still commits first.
-6. Kart tab → Play Proof Arena Kart: NFT kart collection (rarity + real
+6. Play → Play now (or NFT tab → pick a kart): NFT kart collection (rarity + real
    stats), House loadout hash already locked, pick your loadout item + kart,
    race the full 4v4 game, finish → loadout reveal + sealed race proof, win
    → NFT reward card. (Pre-existing Dec 2026 RUN game, modified Jan 2027.)

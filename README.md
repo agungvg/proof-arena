@@ -2,9 +2,11 @@
   <img src="docs/logo.png" alt="Proof Arena — colosseum arch locked by a proof keystone" width="560">
 </p>
 
-# Proof Arena — duels nobody can rig
+# Proof Arena Kart — NFT kart racing nobody can rig
 
-Commit-reveal duels for the Parano1d BEYONDQUANTUM hackathon (Gaming & NFTs track).
+One game-first site for the Parano1d BEYONDQUANTUM hackathon (Gaming & NFTs track):
+the playable 4v4 NFT kart game up front, with commit-reveal duels, NFT collection,
+proof verifier and guide in the same design system (Play / NFT / Duel / Verify / Guide).
 Both players publish `SHA-256(move:salt)` **before** either move is revealed, so
 neither side can change its pick after seeing the opponent's. Every round produces
 a proof hash that anyone can recompute — no server has to be trusted for the result.
@@ -28,7 +30,7 @@ by a red proof keystone, the hash that holds the arena honest —
   round proof. Three difficulties (Casual / Sharp / Ruthless) change how the
   House guesses from your *past* revealed moves — it still commits before you
   move, so the proof holds at every level.
-- **Proof verifier tab** — paste a move, salt, and commitment, or a full
+- **Proof verifier** — paste a move, salt, and commitment, or a full
   proof JSON; the page recomputes everything locally. A proof copied from the
   page verifies in the Python core unchanged (canonical JSON, pinned by test).
 - **Match history** — every finished match stored locally with its round

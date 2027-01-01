@@ -3,89 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Proof Arena — duels nobody can rig</title>
-<meta name="description" content="Commit-reveal duels for Parano1d BEYONDQUANTUM. Both moves are hashed before either is revealed, so every result carries a proof anyone can recompute.">
-<meta name="theme-color" content="#14100c">
+<title>Proof Arena Kart — NFT kart racing nobody can rig</title>
+<meta name="description" content="Proof Arena Kart for Parano1d BEYONDQUANTUM: 4v4 NFT kart racing where loadouts are hash-locked before the race and every result seals into a proof anyone can recompute.">
+<meta name="theme-color" content="#0b1226">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Proof Arena — duels nobody can rig">
-<meta property="og:description" content="Both moves are hash-locked before either is revealed. Commit, reveal, proof — anyone can recompute the result.">
+<meta property="og:title" content="Proof Arena Kart — NFT kart racing nobody can rig">
+<meta property="og:description" content="Pick your NFT kart, hash-lock your loadout, race 4v4 — the result seals into a proof anyone can verify.">
 <meta property="og:url" content="https://agungvg.github.io/proof-arena/">
-<meta property="og:image" content="https://agungvg.github.io/proof-arena/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://agungvg.github.io/proof-arena/assets/kart-cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Proof Arena — duels nobody can rig">
-<meta name="twitter:description" content="Commit-reveal duels: both moves hash-locked before reveal, every result recomputable.">
-<meta name="twitter:image" content="https://agungvg.github.io/proof-arena/assets/og.png">
+<meta name="twitter:title" content="Proof Arena Kart — NFT kart racing nobody can rig">
+<meta name="twitter:description" content="4v4 NFT kart racing with commit-reveal loadouts and verifiable race proofs.">
+<meta name="twitter:image" content="https://agungvg.github.io/proof-arena/assets/kart-cover.png">
 <style>
 :root{
-  --ink:#14100c; --panel:#1e1811; --panel2:#282017; --line:#3d3222;
-  --bone:#f2e7d3; --muted:#b8a888; --amber:#e8a33d; --red:#c8432b;
-  --green:#8fbc67; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ink:#0b1226; --ink2:#0e1730; --panel:#131e3d; --panel2:#18264a;
+  --line:#2b3d6e; --bone:#f2e7d3; --ice:#d8ecff; --muted:#a9b8d8;
+  --amber:#e8a33d; --amber2:#f4bc62; --red:#c8432b; --green:#2effa8;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --serif:Georgia,"Noto Serif","Times New Roman",serif;
-  --amber2:#f4bc62; --shadow:0 18px 44px rgba(0,0,0,.42);
+  --shadow:0 18px 44px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--bone);min-height:100vh;
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ice);min-height:100vh;
   background:
-    radial-gradient(880px 480px at 50% -120px,rgba(232,163,61,.13),transparent 62%),
-    radial-gradient(700px 520px at 108% 30%,rgba(200,67,43,.07),transparent 60%),
+    radial-gradient(900px 500px at 85% -140px,rgba(46,255,168,.14),transparent 62%),
+    radial-gradient(800px 520px at -10% 22%,rgba(55,182,255,.12),transparent 60%),
+    radial-gradient(700px 480px at 50% 115%,rgba(232,163,61,.10),transparent 62%),
     var(--ink);
   font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 ::selection{background:var(--amber);color:#1a1206}
-.wrap{max-width:920px;margin:0 auto;padding:18px 20px 56px}
-header{border-bottom:3px double var(--line);padding:30px 0 20px;text-align:center}
-.logo{width:92px;height:92px;display:block;margin:0 auto 14px;
-  filter:drop-shadow(0 12px 24px rgba(0,0,0,.5));
-  transition:transform .35s ease}
-.logo:hover{transform:rotate(-3deg) scale(1.04)}
-.kicker{letter-spacing:.32em;font-size:11px;color:var(--amber);text-transform:uppercase;
-  display:flex;align-items:center;justify-content:center;gap:14px}
-.kicker::before,.kicker::after{content:"";height:1px;width:44px;
-  background:linear-gradient(90deg,transparent,var(--line))}
-.kicker::after{background:linear-gradient(90deg,var(--line),transparent)}
-h1{margin:10px 0 8px;font-size:clamp(42px,9vw,70px);letter-spacing:.045em;
-  font-family:var(--serif);font-weight:700;line-height:1.04;
-  text-shadow:0 3px 26px rgba(0,0,0,.55)}
-h1 .thin{color:var(--amber)}
-.tag{color:var(--muted);max-width:580px;margin:0 auto;font-size:17px}
-.tag em{color:var(--amber2)}
-.live-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.live-strip>span{font-size:12px;letter-spacing:.06em;color:var(--muted);
-  border:1px solid var(--line);border-radius:999px;padding:6px 13px;
-  background:rgba(30,24,17,.72)}
-.live-strip>span::before{content:"";display:inline-block;width:7px;height:7px;
-  border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
-.live-strip>span.soon::before{background:var(--amber)}
-.live-strip b{color:var(--green);font-weight:600}
-.live-strip .soon b{color:var(--amber)}
-nav{display:flex;gap:6px;justify-content:center;margin:20px auto 8px;flex-wrap:wrap;
-  position:sticky;top:12px;z-index:40;width:fit-content;max-width:100%;
-  padding:6px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(26,20,13,.86);backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;
+  padding:10px 20px;margin:0 -20px;
+  background:rgba(11,18,38,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--bone);flex:none}
+.brand img{width:44px;height:44px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.brand b{font-family:var(--serif);letter-spacing:.12em;font-size:19px;line-height:1.05;display:block}
+.brand b span{color:var(--amber)}
+.brand small{color:var(--muted);letter-spacing:.22em;font-size:9px;text-transform:uppercase}
+nav{display:flex;gap:4px;margin-left:auto}
 nav button{background:transparent;color:var(--muted);border:1px solid transparent;
-  min-height:48px;padding:10px 18px;border-radius:999px;font-size:15px;cursor:pointer;
-  display:flex;align-items:center;gap:8px;transition:color .15s,background .15s,transform .1s}
+  min-height:48px;padding:9px 17px;border-radius:999px;font-size:15px;cursor:pointer;
+  display:flex;align-items:center;gap:7px;transition:color .15s,background .15s,transform .1s}
 nav button:hover{color:var(--bone)}
 nav button:active{transform:scale(.97)}
-nav button .ic{font-size:16px;line-height:1}
-nav button[aria-selected="true"]{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#1a1206;border-color:var(--amber);font-weight:700;box-shadow:0 6px 18px rgba(232,163,61,.28)}
-nav button:focus-visible,.moves button:focus-visible,.cta:focus-visible,
-.ghost:focus-visible,.chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+nav button[aria-selected="true"]{background:linear-gradient(180deg,var(--amber2),var(--amber));
+  color:#1a1206;font-weight:800;box-shadow:0 6px 18px rgba(232,163,61,.3)}
+nav button:focus-visible,.cta:focus-visible,.ghost:focus-visible,.chip:focus-visible,
+.moves button:focus-visible,.play-big:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.chain-chip{flex:none;font-size:12px;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;background:rgba(19,30,61,.8);max-width:340px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chain-chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--green);margin-right:7px;vertical-align:1px}
+.chain-chip b{color:var(--green)}
 section{display:none}
 section.on{display:block;animation:fadeUp .28s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel) 34%);
-  border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(242,231,211,.06)}
-.card h2{font-family:var(--serif);margin:0 0 10px;font-size:25px;letter-spacing:.01em}
+/* hero */
+.hero{position:relative;margin:22px 0 0;border:1px solid var(--line);border-radius:26px;
+  overflow:hidden;box-shadow:var(--shadow);isolation:isolate}
+.hero img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(8,13,30,.94) 8%,rgba(8,13,30,.72) 46%,rgba(8,13,30,.12) 78%),
+             linear-gradient(0deg,rgba(8,13,30,.85),transparent 45%)}
+.hero-in{padding:56px 52px 44px;max-width:660px}
+.kicker{letter-spacing:.3em;font-size:11px;color:var(--amber2);text-transform:uppercase;font-weight:700}
+.hero h1{margin:12px 0 10px;font-family:var(--serif);font-size:clamp(44px,7vw,76px);
+  line-height:1.02;letter-spacing:.02em;color:var(--bone);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--amber)}
+.hero p{color:var(--ice);font-size:18px;max-width:520px;margin:0}
+.hero p em{color:var(--amber2);font-style:normal;font-weight:700}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.play-big{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  background:linear-gradient(180deg,#e0563a,var(--red));color:#fff;font-weight:900;
+  font-size:20px;padding:17px 38px;border-radius:16px;min-height:62px;
+  box-shadow:0 16px 36px rgba(200,67,43,.45);transition:filter .15s,transform .1s}
+.play-big:hover{filter:brightness(1.1)} .play-big:active{transform:scale(.98)}
+.cta-ghost{display:inline-flex;align-items:center;text-decoration:none;color:var(--bone);
+  border:1px solid rgba(242,231,211,.45);background:rgba(11,18,38,.55);font-weight:700;
+  font-size:16px;padding:16px 26px;border-radius:16px;min-height:62px;cursor:pointer}
+.cta-ghost:hover{border-color:var(--amber)}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.hero-chips span{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ice);
+  border:1px solid rgba(216,236,255,.35);background:rgba(11,18,38,.6);
+  border-radius:999px;padding:7px 14px}
+.hero-chips b{color:var(--amber2)}
+/* generic */
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel) 40%);
+  border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(216,236,255,.07)}
+.card h2{font-family:var(--serif);margin:0 0 10px;font-size:26px;color:var(--bone)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 4px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--serif);font-size:32px;margin:0;color:var(--bone)}
+.sec-head h2 span{color:var(--amber)}
+.sec-head p{color:var(--muted);margin:0}
+.note{color:var(--muted);font-size:14px}
+code{font-family:var(--mono);font-size:.92em;background:#0a1128;padding:1px 6px;border-radius:5px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.step{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.step .n{font-family:var(--serif);font-size:34px;color:var(--amber);line-height:1}
+.step h3{margin:8px 0 6px;color:var(--bone);font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+/* NFT cards */
+.nft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.nft{display:block;text-decoration:none;color:var(--ice);border-radius:20px;padding:20px;
+  border:2px solid var(--rc);background:linear-gradient(170deg,var(--rbg),#0d152e 82%);
+  box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s;position:relative}
+.nft:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.nft .rar{color:var(--rc);font-weight:900;letter-spacing:.14em;font-size:12px}
+.nft .tid{position:absolute;top:18px;right:20px;font-family:var(--mono);color:var(--muted);font-size:12px}
+.nft .face{font-size:64px;text-align:center;margin:14px 0 4px;line-height:1.15;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.nft b{display:block;text-align:center;font-size:20px;color:var(--bone)}
+.nft small{display:block;text-align:center;color:var(--muted);margin:2px 0 14px}
+.nft label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;
+  color:var(--muted);margin:9px 0 3px}
+.nft .bar{height:8px;background:rgba(0,0,0,.45);border-radius:999px;overflow:hidden}
+.nft .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--rc),#fff3)}
+.nft .own{margin-top:14px;text-align:center;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--green)}
+.nft.locked .own{color:var(--amber2)}
+.nft .pick{margin-top:10px;text-align:center;font-weight:800;color:var(--amber2);font-size:14px}
+/* duel */
+.duel-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.duel-grid .card{margin:18px 0 0}
 .score{display:flex;justify-content:space-between;align-items:center;text-align:center}
 .score .who{flex:1;min-width:0}
 .score .name{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.score .pts{font-size:52px;font-family:var(--serif);line-height:1.1}
+.score .pts{font-size:56px;font-family:var(--serif);line-height:1.1;color:var(--bone)}
 .score .pts.bump{animation:bump .45s ease}
 @keyframes bump{30%{transform:scale(1.25);color:var(--amber)}}
 .score .mid{color:var(--amber);font-size:13px;letter-spacing:.2em;padding:0 10px;
@@ -97,45 +148,34 @@ section.on{display:block;animation:fadeUp .28s ease both}
 .streak-line b{color:var(--amber)}
 .diff{display:flex;gap:6px;margin:16px 0 4px}
 .diff button{flex:1;min-height:48px;background:transparent;color:var(--muted);
-  border:1px solid var(--line);border-radius:12px;font-size:14px;cursor:pointer;padding:6px 4px;
-  transition:border-color .15s,color .15s,background .15s,transform .1s}
+  border:1px solid var(--line);border-radius:12px;font-size:14px;cursor:pointer;padding:6px 4px}
 .diff button:hover{color:var(--bone);border-color:var(--amber)}
-.diff button:active{transform:scale(.98)}
 .diff button small{display:block;font-size:11px;margin-top:1px}
-.diff button[aria-pressed="true"]{background:var(--panel2);color:var(--bone);
-  border-color:var(--amber);font-weight:700}
+.diff button[aria-pressed="true"]{background:var(--panel2);color:var(--bone);border-color:var(--amber);font-weight:700}
 .diff button[aria-pressed="true"] small{color:var(--amber)}
 .diff-note{color:var(--muted);font-size:13px;margin:6px 0 0;text-align:center}
-.commit{font-family:var(--mono);font-size:12px;color:var(--muted);
-  background:#120e09;border:1px dashed var(--line);border-left:3px solid var(--amber);
-  border-radius:12px;padding:13px 14px;margin:14px 0}
-.commit .lbl{font-family:inherit;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.commit{font-family:var(--mono);font-size:12px;color:var(--muted);background:#0a1128;
+  border:1px dashed var(--line);border-left:3px solid var(--amber);border-radius:12px;padding:13px 14px;margin:14px 0}
+.commit .lbl{letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 .commit b{color:var(--amber);font-weight:600;word-break:break-all;display:block;margin-top:3px}
 .commit .row+.row{margin-top:10px}
 .moves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.moves button{background:linear-gradient(180deg,#2e2417,var(--panel2));color:var(--bone);
-  border:1px solid var(--line);border-radius:14px;padding:16px 6px;min-height:100px;
-  cursor:pointer;font-size:17px;text-transform:capitalize;
-  transition:border-color .15s,transform .15s,box-shadow .15s}
-.moves button:hover:not(:disabled){border-color:var(--amber);transform:translateY(-3px);
-  box-shadow:0 12px 26px rgba(0,0,0,.4)}
-.moves button:active:not(:disabled){transform:translateY(-1px) scale(.985)}
+.moves button{background:linear-gradient(180deg,#1d2c55,var(--panel2));color:var(--bone);
+  border:1px solid var(--line);border-radius:14px;padding:16px 6px;min-height:104px;
+  cursor:pointer;font-size:17px;text-transform:capitalize;transition:border-color .15s,transform .15s,box-shadow .15s}
+.moves button:hover:not(:disabled){border-color:var(--amber);transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.4)}
 .moves button:disabled{opacity:.45;cursor:default}
-.moves button.picked{border-color:var(--amber);background:#3a2b12;opacity:1;box-shadow:0 0 0 1px var(--amber),0 12px 26px rgba(0,0,0,.4)}
+.moves button.picked{border-color:var(--amber);background:#3a2b12;opacity:1;box-shadow:0 0 0 1px var(--amber)}
 .moves .glyph{display:block;font-size:28px;margin-bottom:4px}
 .moves small{display:block;color:var(--muted);font-size:12px;margin-top:2px;text-transform:none}
 .cta{width:100%;background:linear-gradient(180deg,#d9512f,var(--red));color:#fff;border:0;
   border-radius:14px;min-height:56px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;
-  letter-spacing:.02em;box-shadow:0 12px 28px rgba(200,67,43,.32);
-  transition:filter .15s,transform .1s,box-shadow .15s}
+  box-shadow:0 12px 28px rgba(200,67,43,.32);transition:filter .15s,transform .1s}
 .cta:hover:not(:disabled){filter:brightness(1.09)}
-.cta:active:not(:disabled){transform:scale(.99)}
-.cta:disabled{background:#4a3a2c;color:var(--muted);cursor:default;box-shadow:none}
+.cta:disabled{background:#2a3350;color:var(--muted);cursor:default;box-shadow:none}
 .ghost{width:100%;background:transparent;color:var(--bone);border:1px solid var(--line);
-  border-radius:14px;min-height:52px;padding:12px;font-size:15px;cursor:pointer;margin-top:10px;
-  transition:border-color .15s,background .15s,transform .1s}
-.ghost:hover{border-color:var(--amber);background:rgba(232,163,61,.06)}
-.ghost:active{transform:scale(.99)}
+  border-radius:14px;min-height:52px;padding:12px;font-size:15px;cursor:pointer;margin-top:10px}
+.ghost:hover{border-color:var(--amber)}
 .faceoff{display:none;align-items:center;justify-content:center;gap:18px;margin:16px 0 4px;text-align:center}
 .faceoff.show{display:flex}
 .faceoff .side{min-width:96px;animation:flipIn .5s ease both}
@@ -147,400 +187,368 @@ section.on{display:block;animation:fadeUp .28s ease both}
 .faceoff .vs{color:var(--amber);font-family:var(--serif);font-style:italic;font-size:20px}
 .result{text-align:center;font-size:19px;margin:12px 0 4px;min-height:28px}
 .result .win{color:var(--green);font-weight:700}
-.result .lose{color:var(--red);font-weight:700}
+.result .lose{color:#ff7a5e;font-weight:700}
 .log{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:pre-wrap;word-break:break-all;margin-top:10px}
 .actions{display:none;gap:8px;margin-top:14px;flex-wrap:wrap}
 .actions.show{display:flex}
 .chip{flex:1;min-width:140px;min-height:48px;background:var(--panel2);color:var(--bone);
   border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;padding:10px}
-.chip{transition:border-color .15s,transform .1s}
 .chip:hover{border-color:var(--amber)}
-.chip:active{transform:scale(.98)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);border-radius:14px;padding:13px 8px;text-align:center;
-  box-shadow:inset 0 1px 0 rgba(242,231,211,.05)}
-.stat .v{font-family:var(--serif);font-size:26px;line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:14px;padding:14px 8px;text-align:center}
+.stat .v{font-family:var(--serif);font-size:28px;line-height:1.15;color:var(--bone)}
 .stat .k{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
-.empty{text-align:center;color:var(--muted);padding:26px 14px;border:1px dashed var(--line);
-  border-radius:12px;margin:12px 0}
+.empty{text-align:center;color:var(--muted);padding:26px 14px;border:1px dashed var(--line);border-radius:12px;margin:12px 0}
 .empty .big{font-family:var(--serif);font-size:20px;color:var(--bone);display:block;margin-bottom:4px}
 .hist{list-style:none;margin:0;padding:0}
 .hist li{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:var(--panel)}
 .hist .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.hist .res{font-weight:700}
-.hist .res.w{color:var(--green)} .hist .res.l{color:var(--red)}
+.hist .res{font-weight:700}.hist .res.w{color:var(--green)}.hist .res.l{color:#ff7a5e}
 .hist .meta{color:var(--muted);font-size:13px}
 .hist .proofline{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all;margin-top:6px}
 .hist details{margin-top:8px}
-.hist summary{cursor:pointer;color:var(--amber);font-size:14px;min-height:44px;
-  display:flex;align-items:center}
-.hist pre{background:#120e09;border:1px solid var(--line);border-radius:8px;padding:10px;
-  font-size:11px;overflow-x:auto;color:var(--muted)}
-.hist .rowbtns{display:flex;gap:8px;margin-top:8px}
-.hist .rowbtns .chip{min-width:0}
+.hist summary{cursor:pointer;color:var(--amber);font-size:14px;min-height:44px;display:flex;align-items:center}
+.hist pre{background:#0a1128;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;overflow-x:auto;color:var(--muted)}
+.hist .rowbtns{display:flex;gap:8px;margin-top:8px}.hist .rowbtns .chip{min-width:0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 td.num,th.num{text-align:right}
-label{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
-input,textarea{width:100%;background:#120e09;color:var(--bone);border:1px solid var(--line);
-  border-radius:12px;padding:13px;font-family:var(--mono);font-size:14px;min-height:50px;
-  transition:border-color .15s,box-shadow .15s}
-input:focus,textarea:focus{outline:none;border-color:var(--amber);
-  box-shadow:0 0 0 3px rgba(232,163,61,.18)}
+label.fl{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
+input,textarea{width:100%;background:#0a1128;color:var(--bone);border:1px solid var(--line);
+  border-radius:12px;padding:13px;font-family:var(--mono);font-size:14px;min-height:50px}
+input:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,.18)}
 .verdict{font-weight:700;margin-top:14px;min-height:24px}
-.verdict.ok{color:var(--green)} .verdict.bad{color:var(--red)}
-ol.steps{padding-left:22px} ol.steps li{margin:10px 0}
-code{font-family:var(--mono);font-size:.92em;background:#120e09;padding:1px 6px;border-radius:5px}
-.note{color:var(--muted);font-size:14px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;
-  background:var(--amber);color:#1a1206;font-weight:700;font-size:14px;
-  padding:12px 20px;border-radius:999px;pointer-events:none;transition:.25s;z-index:50;
-  max-width:92vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{color:var(--muted);font-size:13px;border-top:3px double var(--line);
-  margin-top:34px;padding:24px 0 6px;text-align:center;line-height:1.7}
-footer .flogo{width:46px;height:46px;display:block;margin:0 auto 8px}
-footer .fname{font-family:var(--serif);font-size:17px;letter-spacing:.14em;color:var(--bone)}
-footer .fname span{color:var(--amber)}
-footer a{color:var(--amber);text-decoration:none}
-footer a:hover{text-decoration:underline}
-.kart-hero{text-align:center;padding:6px 0 2px}
-.kart-hero .snow{font-size:13px;letter-spacing:.28em;color:var(--amber);text-transform:uppercase}
-.kart-hero h2{font-size:34px;margin:6px 0 6px}
-.kart-hero p{color:var(--muted);max-width:560px;margin:0 auto}
-.kart-cover{width:min(420px,100%);height:auto;border-radius:16px;margin:14px auto 4px;
-  display:block;border:1px solid var(--line);box-shadow:var(--shadow)}
-.run-cta{display:block;text-decoration:none;text-align:center;margin-top:16px;
-  background:linear-gradient(180deg,var(--amber2),var(--amber));color:#1a1206;
-  border-radius:14px;min-height:56px;padding:16px;font-size:17px;font-weight:800;
-  box-shadow:0 12px 28px rgba(232,163,61,.3);transition:filter .15s,transform .1s}
-.run-cta:hover{filter:brightness(1.07)} .run-cta:active{transform:scale(.99)}
+.verdict.ok{color:var(--green)}.verdict.bad{color:#ff7a5e}
+ol.steps{padding-left:22px}ol.steps li{margin:10px 0}
 .racebar{margin:12px 0}
 .racebar .lane{display:flex;align-items:center;gap:10px;margin:8px 0}
 .racebar .who3{width:64px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.racebar .track{flex:1;height:16px;background:#120e09;border:1px solid var(--line);
-  border-radius:999px;overflow:hidden}
-.racebar .fill{height:100%;width:0;border-radius:999px;
-  background:linear-gradient(90deg,var(--amber),var(--amber2));
-  transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
+.racebar .track{flex:1;height:16px;background:#0a1128;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.racebar .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--amber2));transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
 .racebar .fill.house{background:linear-gradient(90deg,var(--red),#e06a4d)}
 .posrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.keys span{border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;
+  padding:6px 12px;font-family:var(--mono);font-size:13px;color:var(--bone);background:var(--panel)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;
+  background:var(--amber);color:#1a1206;font-weight:700;font-size:14px;padding:12px 20px;
+  border-radius:999px;pointer-events:none;transition:.25s;z-index:70;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);
+  margin-top:44px;padding:26px 0 6px;text-align:center;line-height:1.7}
+footer .flogo{width:48px;height:48px;display:block;margin:0 auto 8px}
+footer .fname{font-family:var(--serif);font-size:18px;letter-spacing:.14em;color:var(--bone)}
+footer .fname span{color:var(--amber)}
+footer a{color:var(--amber2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:900px){
+  .chain-chip{display:none}
+  .nft-grid{grid-template-columns:repeat(2,1fr)}
+  .duel-grid{grid-template-columns:1fr}
+  .steps3{grid-template-columns:1fr}
+}
 @media (max-width:640px){
-  .wrap{padding:10px 12px 108px}
-  header{padding:14px 0 12px}
-  .kicker{letter-spacing:.18em;font-size:10px}
-  .tag{font-size:15px}
-  .live-strip{display:none}
-  nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;margin:0;flex-wrap:nowrap;
-    width:auto;border:0;border-radius:0;box-shadow:0 -8px 28px rgba(0,0,0,.45);
-    background:rgba(26,20,13,.94);border-top:1px solid var(--line);
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 12px 116px}
+  .topbar{margin:0 -12px;padding:8px 14px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,18,38,.97)}
+  nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;margin:0;gap:2px;
+    background:rgba(11,18,38,.96);border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(0,0,0,.5)}
   nav button{flex:1;flex-direction:column;gap:2px;min-height:56px;padding:7px 1px;
-    border:0;border-radius:12px;font-size:11px;min-width:0}
+    border-radius:12px;font-size:11px;min-width:0}
   nav button .ic{font-size:19px}
-  header{padding:10px 0 12px}
-  .logo{width:58px;height:58px;margin-bottom:8px}
-  .kicker{font-size:9px;letter-spacing:.13em;white-space:nowrap;gap:8px}
-  .kicker::before,.kicker::after{width:14px}
-  h1{font-size:35px;margin:6px 0 5px}
-  .tag{font-size:14px;line-height:1.45}
-  .card{padding:14px;margin:10px 0}
-  .score .pts{font-size:38px}
-  .streak-line{margin-top:4px;font-size:12px;min-height:18px}
-  .diff{margin-top:10px}
-  .diff button{min-height:46px}
+  .hero{margin-top:14px;border-radius:20px}
+  .hero::after{background:linear-gradient(0deg,rgba(8,13,30,.96) 30%,rgba(8,13,30,.45) 72%,rgba(8,13,30,.15))}
+  .hero-in{padding:210px 20px 24px}
+  .hero h1{font-size:42px}
+  .hero p{font-size:15.5px}
+  .play-big{flex:1;justify-content:center;font-size:18px;padding:16px 20px}
+  .cta-ghost{flex:1;justify-content:center;padding:15px 14px}
+  .card{padding:16px;margin:12px 0}
+  .sec-head h2{font-size:26px}
+  .nft-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .nft{padding:14px}.nft .face{font-size:44px}.nft b{font-size:16px}
+  .score .pts{font-size:40px}
+  .moves button{min-height:84px;font-size:15px;padding:12px 2px}
   .diff-note{display:none}
-  .commit{margin:10px 0;padding:10px;font-size:11px}
-  .moves{margin:10px 0;gap:8px}
-  .moves button{min-height:80px;padding:10px 2px;font-size:15px}
-  .moves .glyph{font-size:24px}
   .stats{grid-template-columns:repeat(4,1fr);gap:6px}
-  .stat .v{font-size:20px}
-  .stat .k{font-size:9px;letter-spacing:.06em}
+  .stat .v{font-size:20px}.stat .k{font-size:9px;letter-spacing:.05em}
   .faceoff .side{min-width:78px}
-  .toast{bottom:96px}
 }
-
-/* desktop */
-@media(min-width:1024px){
- .wrap{max-width:1280px;padding:28px 40px 72px}
- header{display:grid;grid-template-columns:120px 1fr;column-gap:28px;text-align:left;padding:34px 0 26px;align-items:center}
- .logo{grid-row:1/5;width:118px;height:118px;margin:6px 0 0;align-self:start}
- .kicker{justify-content:flex-start}.kicker::before{display:none}
- h1{font-size:84px;margin:6px 0}
- .tag{margin:0;max-width:720px;font-size:19px}
- .live-strip{justify-content:flex-start;margin-top:18px}
- nav{width:100%;justify-content:stretch;border-radius:18px;margin:22px 0 6px;padding:8px}
- nav button{flex:1;justify-content:center;font-size:16px;min-height:54px}
- section.on{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:20px;align-items:start}
- section.on>.card:first-child{grid-row:span 2}
- #tab-kart.on,#tab-guide.on{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .card{padding:28px;margin:0}
- .stats{grid-template-columns:repeat(2,1fr);margin:0}
- .moves button{min-height:128px;font-size:19px}
- .score .pts{font-size:68px}
- .kart-cover{width:100%}
- footer{font-size:14px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <img class="logo" src="assets/logo.svg" alt="Proof Arena logo — colosseum arch locked by a proof keystone" width="92" height="92">
-  <div class="kicker">Parano1d BEYONDQUANTUM · Gaming &amp; NFTs</div>
-  <h1>PROOF <span class="thin">ARENA</span></h1>
-  <p class="tag">Duels nobody can rig. Both moves are hashed and locked
-  <em>before</em> either is revealed — then anyone can recompute the result.</p>
-  <div class="live-strip" aria-label="Feature status">
-    <span><b>Live</b> commit-reveal duels</span>
-    <span><b>Live</b> proof verifier</span>
-    <span><b>Live</b> match history</span>
-    <span><b>Live</b> Proof Arena Kart — playable NFT kart racing</span>
-    <span class="soon"><b>Roadmap</b> NFT rewards · on-chain settlement</span>
-    <span><b>Live chain</b> <span id="live-chain">loading via Noidium API…</span></span>
-  </div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Proof Arena home">
+    <img src="assets/logo.svg" alt="" width="44" height="44">
+    <span><b>PROOF <span>ARENA</span></b><small>Kart · Duels · Proofs</small></span>
+  </a>
+  <nav role="tablist" aria-label="Proof Arena sections">
+    <button role="tab" aria-selected="true" data-tab="play"><span class="ic">▶</span>Play</button>
+    <button role="tab" aria-selected="false" data-tab="nft"><span class="ic">◆</span>NFT</button>
+    <button role="tab" aria-selected="false" data-tab="duel"><span class="ic">⚔</span>Duel</button>
+    <button role="tab" aria-selected="false" data-tab="verify"><span class="ic">✓</span>Verify</button>
+    <button role="tab" aria-selected="false" data-tab="guide"><span class="ic">?</span>Guide</button>
+  </nav>
+  <span class="chain-chip"><b>Live chain</b> <span id="live-chain">loading via Noidium API…</span></span>
 </header>
 
-<nav role="tablist" aria-label="Proof Arena sections">
-  <button role="tab" aria-selected="true" data-tab="play"><span class="ic">⚔</span>Play</button>
-  <button role="tab" aria-selected="false" data-tab="kart"><span class="ic">🏎</span>Kart</button>
-  <button role="tab" aria-selected="false" data-tab="verify"><span class="ic">✓</span>Verify</button>
-  <button role="tab" aria-selected="false" data-tab="history"><span class="ic">☰</span>History</button>
-  <button role="tab" aria-selected="false" data-tab="standings"><span class="ic">★</span>Standings</button>
-  <button role="tab" aria-selected="false" data-tab="guide"><span class="ic">?</span>Guide</button>
-</nav>
-
 <section id="tab-play" class="on">
-  <div class="card">
-    <div class="score">
-      <div class="who"><div class="name">You</div><div class="pts" id="pts-you">0</div>
-        <div class="pips" id="pips-you"><i></i><i></i></div></div>
-      <div class="mid">BEST OF 3<br><span id="round-label">Round 1</span></div>
-      <div class="who"><div class="name">The House</div><div class="pts" id="pts-bot">0</div>
-        <div class="pips" id="pips-bot"><i></i><i></i></div></div>
+  <div class="hero">
+    <img class="cover" src="assets/kart-cover.png" alt="Proof Arena Kart — fox, penguin and polar bear racers under the aurora">
+    <div class="hero-in">
+      <div class="kicker">Parano1d BEYONDQUANTUM · Gaming &amp; NFTs</div>
+      <h1>PROOF ARENA <span>KART</span></h1>
+      <p>NFT kart racing nobody can rig. Your loadout is <em>hash-locked before the race</em>,
+      revealed at the finish, and sealed into a proof anyone can recompute.</p>
+      <div class="hero-cta">
+        <a class="play-big" href="kart/">▶ Play now</a>
+        <button class="cta-ghost" data-goto="nft">◆ NFT collection</button>
+      </div>
+      <div class="hero-chips">
+        <span><b>4v4</b> team racing</span><span><b>3</b> laps</span>
+        <span><b>6</b> NFT karts</span><span><b>🔒</b> commit-reveal loadouts</span>
+        <span><b>✓</b> verifiable race proofs</span>
+      </div>
     </div>
-    <div class="streak-line" id="streak-line"></div>
-
-    <div class="diff" role="group" aria-label="House difficulty">
-      <button data-diff="casual" aria-pressed="true">Casual<small>house plays at random</small></button>
-      <button data-diff="sharp" aria-pressed="false">Sharp<small>reads your habits</small></button>
-      <button data-diff="ruthless" aria-pressed="false">Ruthless<small>counters your pattern</small></button>
-    </div>
-    <p class="diff-note" id="diff-note">The House still commits before you move — difficulty only
-    changes how it guesses from your <em>past</em> moves. It can never see this round's pick.</p>
-
-    <div class="commit" id="commit-box">The House is locking its move…</div>
-    <div class="moves" id="moves"></div>
-    <button class="cta" id="reveal" disabled>Reveal both moves</button>
-
-    <div class="faceoff" id="faceoff" aria-live="polite">
-      <div class="side"><span class="g" id="fo-you-g"></span>
-        <span class="m" id="fo-you-m"></span><br><span class="who2">You</span></div>
-      <div class="vs">vs</div>
-      <div class="side house"><span class="g" id="fo-bot-g"></span>
-        <span class="m" id="fo-bot-m"></span><br><span class="who2">The House</span></div>
-    </div>
-    <div class="result" id="result" aria-live="polite"></div>
-    <div class="log" id="log"></div>
-
-    <div class="actions" id="round-actions">
-      <button class="chip" id="copy-proof">Copy proof JSON</button>
-      <button class="chip" id="share-result">Share result</button>
-    </div>
-    <button class="ghost" id="next" hidden>Next round</button>
-    <button class="ghost" id="rematch" hidden>Rematch</button>
   </div>
 
-  <div class="stats" id="stats-strip" aria-label="Your record against the House"></div>
+  <div class="sec-head"><h2>How a race stays <span>honest</span></h2>
+    <p>The same commit-reveal engine powers the kart game and the duels.</p></div>
+  <div class="steps3">
+    <div class="step"><div class="n">1</div><h3>🔒 Lock</h3>
+      <p>Before you pick, the House loadout is published as a SHA-256 hash.
+      The hash hides the item — but locks it in. It cannot change after seeing your pick.</p></div>
+    <div class="step"><div class="n">2</div><h3>▶ Race</h3>
+      <p>Pick your NFT kart and loadout item, then race 4v4 over 3 laps.
+      Your item is real: it starts in your kart, ready to fire.</p></div>
+    <div class="step"><div class="n">3</div><h3>✓ Prove</h3>
+      <p>At the finish both loadouts reveal and the result seals into a race proof.
+      Paste it in Verify — change anything and it stops matching. Win to earn an NFT reward card.</p></div>
+  </div>
+
+  <div class="sec-head"><h2>NFT kart <span>collection</span></h2>
+    <p>Stats are real in-race — speed, grip and item power change how your kart drives.</p></div>
+  <div class="nft-grid" id="nft-preview"></div>
+  <p class="note" style="margin-top:14px">In-game NFT cards today — on-chain mint on Parano1d is roadmap, not live yet.
+  <button class="chip" data-goto="nft" style="flex:none;min-width:0;margin-left:6px">See the full collection →</button></p>
 
   <div class="card">
-    <h2>Recent matches</h2>
-    <div id="recent-box"></div>
+    <h2>⚔ Prefer a duel?</h2>
+    <p class="note" style="margin-top:0">Best-of-3 commit-reveal duels against the House — Strike, Guard, Surge —
+    at three difficulties. Same proof engine, no kart required.</p>
+    <button class="cta" data-goto="duel">Enter the duel arena</button>
   </div>
-  <p class="note">Strike beats Surge · Surge beats Guard · Guard beats Strike.
-  Draws replay. The hash above is published before you move — the House cannot
-  change its pick after seeing yours, and the reveal proves it.</p>
 </section>
 
-<section id="tab-kart">
-  <div class="card kart-hero">
-    <div class="snow">🏁 Playable in your browser 🏁</div>
-    <h2>Proof Arena Kart</h2>
-    <p>The snow-kart racer, modified for Parano1d: hash-lock your loadout
-    <em>before</em> the race, reveal after, and bind the result into a proof
-    anyone can recompute. No swapping items once you see the rival's pick.</p>
-    <img class="kart-cover" src="assets/kart-cover.png" width="1024" height="1024"
-      alt="Proof Arena Kart cover — fox, penguin and polar bear racers under the aurora">
-    <a class="run-cta" href="kart/">▶ Play Proof Arena Kart now</a>
-    <p class="note" style="margin-top:10px">The full game, playable here: 4v4 team
-    racing, 3 laps, drift boost, items — and an <strong>NFT kart collection</strong>
-    (6 racers, rarity + real speed/grip/item stats). The House loadout is
-    hash-locked before you pick yours; finish the race and the result seals into
-    a verifiable proof. Win the team race to earn an NFT reward card.
-    In-game NFT cards today — on-chain mint on Parano1d is roadmap.</p>
-  </div>
-
+<section id="tab-nft">
+  <div class="sec-head"><h2>NFT kart <span>collection</span></h2>
+    <p>Pick a card to race that kart. Locked karts unlock by playing.</p></div>
+  <div class="nft-grid" id="nft-full"></div>
   <div class="card">
-    <h2>Verifiable loadout duel</h2>
-    <p class="note" style="margin-top:0">The House loadout is already hash-locked below —
-    before you pick. Turbo rams through Shield, Shield blocks Snowball,
-    Snowball spins out Turbo.</p>
-    <div class="commit" id="kart-commit-box">The House is locking its loadout…</div>
-    <div class="moves" id="kart-moves"></div>
-    <div class="posrow">
-      <div><label for="kart-pos-you">Your RUN finish position</label>
-        <input id="kart-pos-you" type="number" min="1" max="8" value="1" inputmode="numeric"></div>
-      <div><label for="kart-pos-house">House finish position</label>
-        <input id="kart-pos-house" type="number" min="1" max="8" value="2" inputmode="numeric"></div>
-    </div>
-    <button class="cta" id="kart-reveal" disabled style="margin-top:14px">Reveal loadouts &amp; seal race proof</button>
-    <div class="racebar" id="kart-racebar" hidden>
-      <div class="lane"><span class="who3">You</span><div class="track"><div class="fill" id="kart-fill-you"></div></div></div>
-      <div class="lane"><span class="who3">House</span><div class="track"><div class="fill house" id="kart-fill-house"></div></div></div>
-    </div>
-    <div class="result" id="kart-result" aria-live="polite"></div>
-    <div class="log" id="kart-log"></div>
-    <div class="actions" id="kart-actions">
-      <button class="chip" id="kart-copy">Copy race proof JSON</button>
-      <button class="chip" id="kart-again">New loadout duel</button>
-    </div>
+    <h2>Win races, earn NFT reward cards</h2>
+    <p class="note" style="margin-top:0">Win the team race and a reward card is minted into your garage —
+    rarity follows your finish, and its token ID derives from the race proof hash, so the reward
+    is bound to the verifiable result. Shadow Wolf unlocks after 3 race wins; Gold Dragon after
+    collecting 100 snowflakes.</p>
+    <p class="note"><strong>Honest status:</strong> these are in-game NFT cards stored in your browser today.
+    On-chain minting and settlement on Parano1d are roadmap — not live yet.</p>
+    <a class="play-big" href="kart/" style="justify-content:center;display:flex">▶ Race for a reward card</a>
   </div>
+</section>
 
-  <div class="card">
-    <h2>Honest disclosure</h2>
-    <p><strong>Pre-existing game:</strong> Aurora Snow Kart was built and published
-    on RUN in December 2026 (Winter Jam), before this hackathon.
-    <strong>January 2027 modification for Parano1d:</strong> the game itself, ported
-    and rebranded as Proof Arena Kart, with an NFT kart collection, commit-reveal
-    loadouts granted as real starting items, and race results sealed into proofs
-    at the finish line (also in the Python core:
-    <code>play_kart_duel</code> / <code>verify_kart_proof</code>).</p>
-    <p class="note">What the proof attests: the House loadout was locked before
-    you picked, and the sealed result was not altered after the finish.
-    <strong>Roadmap, not live:</strong> NFT kart/reward items, Parano1d on-chain
-    settlement of race proofs, and attested on-chain race results.</p>
+<section id="tab-duel">
+  <div class="sec-head"><h2>Verifiable <span>duels</span></h2>
+    <p>Both moves hash-locked before either is revealed.</p></div>
+  <div class="duel-grid">
+    <div>
+      <div class="card">
+        <div class="score">
+          <div class="who"><div class="name">You</div><div class="pts" id="pts-you">0</div>
+            <div class="pips" id="pips-you"><i></i><i></i></div></div>
+          <div class="mid">BEST OF 3<br><span id="round-label">Round 1</span></div>
+          <div class="who"><div class="name">The House</div><div class="pts" id="pts-bot">0</div>
+            <div class="pips" id="pips-bot"><i></i><i></i></div></div>
+        </div>
+        <div class="streak-line" id="streak-line"></div>
+        <div class="diff" role="group" aria-label="House difficulty">
+          <button data-diff="casual" aria-pressed="true">Casual<small>house plays at random</small></button>
+          <button data-diff="sharp" aria-pressed="false">Sharp<small>reads your habits</small></button>
+          <button data-diff="ruthless" aria-pressed="false">Ruthless<small>counters your pattern</small></button>
+        </div>
+        <p class="diff-note" id="diff-note">The House still commits before you move — difficulty only
+        changes how it guesses from your <em>past</em> moves. It can never see this round's pick.</p>
+        <div class="commit" id="commit-box">The House is locking its move…</div>
+        <div class="moves" id="moves"></div>
+        <button class="cta" id="reveal" disabled>Reveal both moves</button>
+        <div class="faceoff" id="faceoff" aria-live="polite">
+          <div class="side"><span class="g" id="fo-you-g"></span>
+            <span class="m" id="fo-you-m"></span><br><span class="who2">You</span></div>
+          <div class="vs">vs</div>
+          <div class="side house"><span class="g" id="fo-bot-g"></span>
+            <span class="m" id="fo-bot-m"></span><br><span class="who2">The House</span></div>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <div class="log" id="log"></div>
+        <div class="actions" id="round-actions">
+          <button class="chip" id="copy-proof">Copy proof JSON</button>
+          <button class="chip" id="share-result">Share result</button>
+        </div>
+        <button class="ghost" id="next" hidden>Next round</button>
+        <button class="ghost" id="rematch" hidden>Rematch</button>
+        <p class="note">Strike beats Surge · Surge beats Guard · Guard beats Strike. Draws replay.</p>
+      </div>
+
+      <div class="card">
+        <h2>▶ Kart loadout duel</h2>
+        <p class="note" style="margin-top:0">The quick version of the race proof, without driving:
+        the House loadout is hash-locked below before you pick. Turbo rams through Shield,
+        Shield blocks Snowball, Snowball spins out Turbo.</p>
+        <div class="commit" id="kart-commit-box">The House is locking its loadout…</div>
+        <div class="moves" id="kart-moves"></div>
+        <div class="posrow">
+          <div><label class="fl" for="kart-pos-you">Your finish position</label>
+            <input id="kart-pos-you" type="number" min="1" max="8" value="1" inputmode="numeric"></div>
+          <div><label class="fl" for="kart-pos-house">House finish position</label>
+            <input id="kart-pos-house" type="number" min="1" max="8" value="2" inputmode="numeric"></div>
+        </div>
+        <button class="cta" id="kart-reveal" disabled style="margin-top:14px">Reveal loadouts &amp; seal race proof</button>
+        <div class="racebar" id="kart-racebar" hidden>
+          <div class="lane"><span class="who3">You</span><div class="track"><div class="fill" id="kart-fill-you"></div></div></div>
+          <div class="lane"><span class="who3">House</span><div class="track"><div class="fill house" id="kart-fill-house"></div></div></div>
+        </div>
+        <div class="result" id="kart-result" aria-live="polite"></div>
+        <div class="log" id="kart-log"></div>
+        <div class="actions" id="kart-actions">
+          <button class="chip" id="kart-copy">Copy race proof JSON</button>
+          <button class="chip" id="kart-again">New loadout duel</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="stats" id="stats-strip" aria-label="Your record against the House"></div>
+      <div class="card">
+        <h2>Recent matches</h2>
+        <div id="recent-box"></div>
+      </div>
+      <div class="card">
+        <h2>Standings</h2>
+        <div id="standings-box"></div>
+        <p class="note">This browser only (localStorage). 3 points per match win.
+        On-chain season standings are roadmap — not live yet.</p>
+        <button class="ghost" id="reset-standings">Reset local standings</button>
+        <h2 style="margin-top:22px">By difficulty</h2>
+        <div id="difficulty-box"></div>
+      </div>
+      <div class="card">
+        <h2>Match history</h2>
+        <p class="note" style="margin-top:0">Finished matches with their round proofs (last 50, this browser only).
+        Copy a proof and check it in Verify.</p>
+        <div id="history-box"></div>
+        <button class="ghost" id="clear-history" hidden>Clear history</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="tab-verify">
-  <div class="card">
-    <h2>Verify a commitment</h2>
-    <p class="note" style="margin-top:0">Paste a revealed move, its salt, and the commitment
-    published before the reveal. This page recomputes <code>SHA-256(move:salt)</code>
-    in your browser — no server involved.</p>
-    <label for="v-move">Move</label>
-    <input id="v-move" placeholder="strike / guard / surge" autocomplete="off">
-    <label for="v-salt">Salt</label>
-    <input id="v-salt" placeholder="the salt shown at reveal" autocomplete="off">
-    <label for="v-commit">Commitment (64 hex chars)</label>
-    <textarea id="v-commit" rows="2" placeholder="published before the reveal"></textarea>
-    <button class="cta" id="v-check" style="margin-top:14px">Recompute</button>
-    <div class="verdict" id="v-verdict"></div>
-    <div class="log" id="v-log"></div>
-  </div>
-  <div class="card">
-    <h2>Verify a full proof</h2>
-    <p class="note" style="margin-top:0">Paste a proof JSON copied from a round or from
-    History. The winner, both commitments (when salts are included), and the proof
-    hash are all recomputed here. The same JSON verifies in the Python core:
-    <code>python3 proof_arena.py verify</code>.</p>
-    <label for="v-json">Proof JSON</label>
-    <textarea id="v-json" rows="6" placeholder='{"a":"you","b":"house","moves":{…},"commits":{…},"winner":"a","proof":"…"}'></textarea>
-    <button class="cta" id="v-json-check" style="margin-top:14px">Verify proof</button>
-    <div class="verdict" id="v-json-verdict"></div>
-    <div class="log" id="v-json-log"></div>
-  </div>
-</section>
-
-<section id="tab-history">
-  <div class="card">
-    <h2>Match history</h2>
-    <p class="note" style="margin-top:0">Every finished match, stored in this browser only
-    (localStorage, newest first, last 50). Each entry carries its round proofs —
-    copy one and check it in the Verify tab.</p>
-    <div id="history-box"></div>
-    <button class="ghost" id="clear-history" hidden>Clear history</button>
-  </div>
-</section>
-
-<section id="tab-standings">
-  <div class="card">
-    <h2>Standings</h2>
-    <div id="standings-box"></div>
-    <p class="note">Stored in this browser only (localStorage). 3 points per match win.
-    On-chain season standings are on the roadmap — not live yet.</p>
-    <button class="ghost" id="reset-standings">Reset local standings</button>
-  </div>
-  <div class="card">
-    <h2>By difficulty</h2>
-    <div id="difficulty-box"></div>
+  <div class="sec-head"><h2>Verify a <span>proof</span></h2>
+    <p>Recomputed in your browser — no server involved.</p></div>
+  <div class="duel-grid">
+    <div class="card">
+      <h2>Verify a commitment</h2>
+      <p class="note" style="margin-top:0">Paste a revealed move, its salt, and the commitment
+      published before the reveal. This page recomputes <code>SHA-256(move:salt)</code>.</p>
+      <label class="fl" for="v-move">Move</label>
+      <input id="v-move" placeholder="strike / guard / surge" autocomplete="off">
+      <label class="fl" for="v-salt">Salt</label>
+      <input id="v-salt" placeholder="the salt shown at reveal" autocomplete="off">
+      <label class="fl" for="v-commit">Commitment (64 hex chars)</label>
+      <textarea id="v-commit" rows="2" placeholder="published before the reveal"></textarea>
+      <button class="cta" id="v-check" style="margin-top:14px">Recompute</button>
+      <div class="verdict" id="v-verdict"></div>
+      <div class="log" id="v-log"></div>
+    </div>
+    <div class="card">
+      <h2>Verify a full proof</h2>
+      <p class="note" style="margin-top:0">Paste a proof JSON from a duel round, match history, or a kart race.
+      Winner, commitments and proof hash are all recomputed. The same JSON verifies in the Python core:
+      <code>python3 proof_arena.py verify</code>.</p>
+      <label class="fl" for="v-json">Proof JSON</label>
+      <textarea id="v-json" rows="6" placeholder='{"a":"you","b":"house","moves":{…},"commits":{…},"winner":"a","proof":"…"}'></textarea>
+      <button class="cta" id="v-json-check" style="margin-top:14px">Verify proof</button>
+      <div class="verdict" id="v-json-verdict"></div>
+      <div class="log" id="v-json-log"></div>
+    </div>
   </div>
 </section>
 
 <section id="tab-guide">
-  <div class="card">
-    <h2>How a duel stays honest</h2>
-    <ol class="steps">
-      <li><strong>Commit.</strong> Each side picks a move in secret, adds a random
-      salt, and publishes only <code>SHA-256(move:salt)</code>. The hash reveals
-      nothing about the move, but it locks it in.</li>
-      <li><strong>Play.</strong> You pick your move after the House commitment is
-      already on screen. Neither side can react to the other's pick.</li>
-      <li><strong>Reveal.</strong> Both moves and salts are shown. Recompute the
-      hash — if it matches the commitment, the move was never changed.</li>
-      <li><strong>Proof.</strong> The round record (players, moves, commitments,
-      winner) is hashed into one proof value. Change any field and the proof
-      stops matching. Copy the proof JSON and try it in the Verify tab.</li>
-      <li><strong>Match.</strong> First to 2 round wins takes the best-of-3.
-      Draws replay and score nothing. Finished matches land in History with
-      their proofs attached.</li>
-    </ol>
-    <h2>Difficulty, honestly</h2>
-    <p><strong>Casual</strong> — the House picks uniformly at random.
-    <strong>Sharp</strong> — it usually counters the move you play most often.
-    <strong>Ruthless</strong> — it almost always counters your predicted move.
-    In every mode the House commits <em>before</em> you move and only ever
-    learns from rounds already revealed, so the proof still holds. Beat
-    Ruthless by being unpredictable.</p>
-    <h2>Run it yourself</h2>
-    <p><code>python3 proof_arena.py</code> plays a scripted match and prints every
-    commitment and proof. <code>python3 -m pytest -q</code> runs the test suite,
-    including the cheating-reveal and tampered-proof cases. A proof JSON copied
-    from this page verifies against the Python core unchanged.</p>
-    <h2>Kart Arena</h2>
-    <p>Aurora Snow Kart (published on RUN in December 2026, pre-existing) was
-    modified for Parano1d in January 2027 with a verifiable layer: in the Kart
-    tab both racers hash-lock a loadout item (Turbo / Shield / Snowball) before
-    the race, reveal after, and the reported finish positions are bound into a
-    race proof. Copy it into the Verify tab — change a position or a loadout
-    and it stops verifying. The proof attests the loadouts were locked and the
-    result was not altered after sealing; attesting the RUN race itself
-    on-chain is roadmap.</p>
-    <h2>Honest roadmap</h2>
-    <p>Live today: commit-reveal duels at three difficulties, Kart Arena loadout
-    duels with race proofs, proof verification, match history, and local
-    standings — all in this page and the Python core.
-    <strong>Not live yet:</strong> NFT rewards, Parano1d settlement, and on-chain
-    season standings. Those are the Jan 1–14 build targets, not features you can
-    use today. The first prototype was built in December 2026; this version is
-    the January build.</p>
+  <div class="sec-head"><h2>Guide</h2><p>Race, duel, and check the proofs yourself.</p></div>
+  <div class="duel-grid">
+    <div class="card">
+      <h2>▶ How to race</h2>
+      <ol class="steps">
+        <li><strong>Pick your NFT kart</strong> in the game menu — speed, grip and item power are real.</li>
+        <li><strong>Choose a loadout item.</strong> The House item is already hash-locked on screen;
+        yours becomes your real starting item.</li>
+        <li><strong>Race 4v4, 3 laps.</strong> Drift through corners to charge a boost, grab item boxes,
+        and help your team finish ahead.</li>
+        <li><strong>Finish = proof.</strong> Loadouts reveal, the result seals into a race proof,
+        and a team win earns an NFT reward card for your garage.</li>
+      </ol>
+      <div class="keys"><span>W A S D / ←↑↓→ drive</span><span>Shift drift</span><span>Space item</span><span>Touch controls on mobile</span></div>
+      <a class="play-big" href="kart/" style="justify-content:center;display:flex">▶ Play Proof Arena Kart</a>
+      <h2 style="margin-top:26px">⚔ How a duel stays honest</h2>
+      <ol class="steps">
+        <li><strong>Commit.</strong> Each side picks in secret, adds a random salt, publishes only
+        <code>SHA-256(move:salt)</code>.</li>
+        <li><strong>Play.</strong> You pick after the House commitment is already on screen.</li>
+        <li><strong>Reveal.</strong> Moves and salts shown — recompute the hash to prove nothing changed.</li>
+        <li><strong>Proof.</strong> The round record is hashed into one proof value. Change any field
+        and it stops matching.</li>
+        <li><strong>Match.</strong> First to 2 round wins takes the best-of-3; draws replay.</li>
+      </ol>
+      <p><strong>Difficulty, honestly:</strong> Casual plays at random, Sharp usually counters your most-played
+      move, Ruthless almost always counters your predicted move. In every mode the House commits
+      <em>before</em> you move and only learns from revealed rounds.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Run it yourself</h2>
+        <p><code>python3 proof_arena.py</code> plays a scripted match and prints every commitment and proof.
+        <code>python3 -m pytest -q</code> runs the tests, including cheating-reveal and tampered-proof cases.
+        A proof JSON copied from this page verifies against the Python core unchanged.</p>
+      </div>
+      <div class="card">
+        <h2>Honest disclosure</h2>
+        <p><strong>Pre-existing game:</strong> Aurora Snow Kart was built and published on RUN in
+        December 2026 (Winter Jam), before this hackathon.</p>
+        <p><strong>January 2027 modification for Parano1d:</strong> the game ported here and rebranded
+        Proof Arena Kart, with an NFT kart collection, commit-reveal loadouts granted as real starting
+        items, race results sealed into proofs, and this unified site. The duel prototype also dates
+        to December 2026; this is the January build.</p>
+        <p class="note">What a race proof attests: the House loadout was locked before you picked, and
+        the sealed result was not altered after the finish.</p>
+        <p><strong>Roadmap, not live:</strong> on-chain NFT mint, Parano1d settlement of race proofs,
+        attested on-chain results, and on-chain season standings.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <footer>
-  <img class="flogo" src="assets/logo.svg" alt="" width="46" height="46">
-  <div class="fname">PROOF <span>ARENA</span></div>
-  <div>Two sealed moves, one proof — duels nobody can rig.</div>
-  <div><a href="https://github.com/agungvg/proof-arena">Source on GitHub</a> ·
+  <img class="flogo" src="assets/logo.svg" alt="" width="48" height="48">
+  <div class="fname">PROOF <span>ARENA</span> KART</div>
+  <div>Race it. Duel it. Prove it — results nobody can rig.</div>
+  <div><a href="kart/">Play the game</a> · <a href="https://github.com/agungvg/proof-arena">Source on GitHub</a> ·
   built for Parano1d BEYONDQUANTUM (Gaming &amp; NFTs)</div>
-  <div>Live: commit-reveal duels · Kart Arena race proofs · proof verifier ·
-  Roadmap: NFT rewards · on-chain settlement</div>
+  <div>Live: NFT kart racing · commit-reveal duels · race proofs · proof verifier ·
+  Roadmap: on-chain NFT mint · Parano1d settlement</div>
 </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -768,8 +776,7 @@ document.querySelectorAll("nav button").forEach(btn => {
     btn.setAttribute("aria-selected", "true");
     document.querySelectorAll("section").forEach(s => s.classList.remove("on"));
     $("tab-" + btn.dataset.tab).classList.add("on");
-    if (btn.dataset.tab === "standings") renderStandings();
-    if (btn.dataset.tab === "history") renderHistory();
+    if (btn.dataset.tab === "duel") { renderStandings(); renderHistory(); renderStats(); renderRecent(); }
     window.scrollTo({top: 0});
   };
 });
@@ -1151,6 +1158,29 @@ async function loadLive(){
   }catch(e){ $("live-chain").textContent="API unreachable"; }
 }
 loadLive(); setInterval(loadLive,60000);
+/* ---------- NFT collection (mirrors kart/ game data) ---------- */
+const NFTS=[
+ {icon:"🦊",name:"Fenn the Fox",kart:"Red Track Kart",rar:"RARE",rc:"#37b6ff",rbg:"#0d3a63",tid:"PAK-001",spd:62,grip:66,pow:60,desc:"Balanced all-rounder",own:"✓ IN YOUR GARAGE"},
+ {icon:"🐧",name:"Pip the Penguin",kart:"Ice Sled Kart",rar:"RARE",rc:"#37b6ff",rbg:"#0d3a63",tid:"PAK-002",spd:56,grip:90,pow:50,desc:"Ice grip specialist",own:"✓ IN YOUR GARAGE"},
+ {icon:"🐻‍❄️",name:"Bruno Bear",kart:"Snowplow Kart",rar:"EPIC",rc:"#b46bff",rbg:"#3a1663",tid:"PAK-003",spd:58,grip:60,pow:95,desc:"Raw item power",own:"✓ IN YOUR GARAGE"},
+ {icon:"🐰",name:"Hana Hare",kart:"Lavender Kart",rar:"EPIC",rc:"#b46bff",rbg:"#3a1663",tid:"PAK-004",spd:92,grip:48,pow:45,desc:"Fastest on straights",own:"✓ IN YOUR GARAGE"},
+ {icon:"🐺",name:"Shadow Wolf",kart:"Phantom Kart",rar:"LEGENDARY",rc:"#ffd94d",rbg:"#5a3d05",tid:"PAK-005",spd:80,grip:78,pow:85,desc:"Win 3 races to unlock",own:"🔒 LOCKED — WIN 3 RACES",locked:1},
+ {icon:"🐲",name:"Gold Dragon",kart:"Aurum Kart",rar:"MYTHIC",rc:"#ff6b5e",rbg:"#63160d",tid:"PAK-006",spd:85,grip:70,pow:75,desc:"Collect 100 snowflakes",own:"🔒 LOCKED — 100 SNOWFLAKES",locked:1}];
+function nftCard(n){
+  const bar=(k,v)=>`<label><span>${k}</span><span>${v}</span></label><div class="bar"><i style="width:${v}%"></i></div>`;
+  return `<a class="nft${n.locked?" locked":""}" href="kart/" style="--rc:${n.rc};--rbg:${n.rbg}" aria-label="Race ${n.name} in Proof Arena Kart">
+   <span class="rar">◆ ${n.rar}</span><span class="tid">#${n.tid}</span>
+   <div class="face">${n.icon}</div><b>${n.name}</b><small>${n.kart} · ${n.desc}</small>
+   ${bar("SPEED",n.spd)}${bar("GRIP",n.grip)}${bar("ITEM POWER",n.pow)}
+   <div class="own">${n.own}</div><div class="pick">▶ Race this kart</div></a>`;
+}
+$("nft-preview").innerHTML=NFTS.map(nftCard).join("");
+$("nft-full").innerHTML=NFTS.map(nftCard).join("");
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{
+  const t=document.querySelector(`nav button[data-tab="${b.dataset.goto}"]`);
+  if(t)t.click();
+});
+
 </script>
 </body>
 </html>
